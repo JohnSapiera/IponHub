@@ -4,10 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IponHub - Join the Community</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
         :root {
+            /* 🎬 MARVEL CINEMATIC PALETTE */
+            --marvel-red: #ED1D24;
+            --marvel-dark-red: #B71C1C;
+            --marvel-gold: #F5B700;
+            --marvel-gold-light: #FFD54F;
+            --marvel-blue: #1A237E;
+            --marvel-blue-light: #3949AB;
+            --marvel-black: #0B0E14;
+            --marvel-charcoal: #1C1F26;
+            --marvel-steel: #2A2E38;
+            --marvel-white: #F5F5F5;
+            --marvel-silver: #B0BEC5;
+
             --white: #ffffff;
             --neon-green: #39FF14;
             --brand-green: #2E7D32;
@@ -21,12 +34,23 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; min-height: 100vh; display: flex; flex-direction: column; align-items: center; overflow-x: hidden; }
 
-        /* 🌦️ WEATHER COVER */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 50% 0%, #1A1F2B 0%, #0B0E14 70%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            color: var(--marvel-white);
+        }
+
+        /* 🌦️ WEATHER COVER — Marvel Sky */
         .cover-area {
             width: 100%; height: 160px; position: relative; z-index: 1;
-            border-top: 5px solid var(--white); border-bottom: 5px solid var(--white);
+            border-top: 5px solid var(--marvel-gold);
+            border-bottom: 5px solid var(--marvel-gold);
             background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
             overflow: hidden; transition: all 1.5s ease;
         }
@@ -53,53 +77,222 @@
         .v1::after { width: 70px; height: 70px; top: -30px; right: 20px; }
         @keyframes vectorMove { from { transform: translateX(-100px); } to { transform: translateX(calc(100vw + 300px)); } }
 
-        /* 📱 MINI TABLET */
-        .mini-tablet { background: #1A1A1A; width: 138px; height: 82px; border-radius: 12px; padding: 5px; box-shadow: 0 15px 35px rgba(0,0,0,0.4); display: flex; justify-content: center; align-items: center; position: relative; z-index: 5; margin-top: -41px; }
-        .tablet-screen { background: var(--white); width: 100%; height: 100%; border-radius: 9px; display: flex; justify-content: center; align-items: center; border: 0.5px solid #000; overflow: hidden; position: relative; }
-        
+        /* 📱 MINI TABLET — Marvel Frame */
+        .mini-tablet {
+            background: linear-gradient(145deg, var(--marvel-gold), #C49000);
+            width: 138px; height: 82px; border-radius: 12px; padding: 5px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6), 0 0 25px rgba(245,183,0,0.35);
+            display: flex; justify-content: center; align-items: center;
+            position: relative; z-index: 5; margin-top: -41px;
+        }
+        .tablet-screen {
+            background: var(--marvel-black); width: 100%; height: 100%; border-radius: 9px;
+            display: flex; justify-content: center; align-items: center;
+            border: 0.5px solid var(--marvel-gold); overflow: hidden; position: relative;
+        }
+
         .brand-wrapper { position: relative; display: inline-block; }
-        .brand-name { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 25px; letter-spacing: -1.5px; color: var(--brand-green); position: relative; z-index: 1; }
-        .brand-name .h-red { color: var(--logo-red); }
-        .brand-name .u-yellow { color: var(--logo-yellow); }
+        .brand-name {
+            font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 25px;
+            letter-spacing: -1.5px; color: var(--marvel-gold); position: relative; z-index: 1;
+            text-shadow: 0 0 10px rgba(245,183,0,0.5);
+        }
+        .brand-name .h-red { color: var(--marvel-red); }
+        .brand-name .u-yellow { color: var(--marvel-gold-light); }
         .brand-name .b-blue { color: var(--logo-blue); }
-        
-        .shine-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; mix-blend-mode: overlay; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 40%, rgba(255,255,255,1) 50%, rgba(255,255,255,0) 60%, rgba(255,255,255,0) 100%); background-size: 200% 100%; animation: brandShine 3s ease-in-out infinite; }
+
+        .shine-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2;
+            mix-blend-mode: overlay;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 40%, rgba(255,255,255,1) 50%, rgba(255,255,255,0) 60%, rgba(255,255,255,0) 100%);
+            background-size: 200% 100%; animation: brandShine 3s ease-in-out infinite;
+        }
         @keyframes brandShine { 0% { background-position: 200% 0; } 45% { background-position: -100% 0; } 100% { background-position: -100% 0; } }
 
-        /* 📦 FORM STYLING */
-        .register-outer-layer { width: 92%; max-width: 400px; margin-top: 30px; margin-bottom: 50px; background: var(--neon-green); padding: 4px; border-radius: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); z-index: 10; }
-        .login-container { background: var(--white); border-radius: 20px; overflow: hidden; }
-        .form-banner { padding: 25px 20px 10px 20px; text-align: center; }
-        .form-banner h2 { font-family: 'Montserrat', sans-serif; font-size: 18px; color: #333; margin-bottom: 5px; }
-        .form-banner p { font-size: 12px; color: #7f8c8d; }
-        .form-content { padding: 15px 25px 25px 25px; }
-        .input-group { margin-bottom: 12px; }
-        .input-group label { display: block; font-size: 10px; font-weight: 700; margin-bottom: 5px; text-transform: uppercase; color: #95A5A6; }
-        .form-control { width: 100%; padding: 12px; border: 1.5px solid #E5E7EB; border-radius: 10px; background-color: #F9FAFB; font-size: 14px; outline: none; transition: 0.2s; }
-        .form-control:focus { border-color: var(--brand-green); background-color: #fff; }
+        /* 📦 FORM STYLING — Marvel Cinematic */
+        .register-outer-layer {
+            width: 92%; max-width: 420px; margin-top: 30px; margin-bottom: 50px;
+            background: linear-gradient(135deg, var(--marvel-red) 0%, var(--marvel-gold) 100%);
+            padding: 4px; border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7), 0 0 40px rgba(237,29,36,0.25);
+            z-index: 10;
+        }
 
-        #ref-trigger { color: var(--brand-green); font-size: 12px; font-weight: 700; cursor: pointer; display: block; margin: 10px 0; text-decoration: underline; }
+        .login-container {
+            background: linear-gradient(180deg, #1C1F26 0%, #12151C 100%);
+            border-radius: 20px; overflow: hidden;
+            border: 1px solid rgba(245,183,0,0.25);
+        }
+
+        /* 🦸 HERO HEADER */
+        .hero-header {
+            display: flex; justify-content: center; align-items: center; gap: 14px;
+            padding: 22px 20px 8px 20px;
+        }
+        .hero-avatar {
+            width: 58px; height: 58px; border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, var(--marvel-red), var(--marvel-dark-red));
+            border: 3px solid var(--marvel-gold);
+            display: flex; justify-content: center; align-items: center;
+            font-size: 30px; box-shadow: 0 0 18px rgba(245,183,0,0.5);
+            flex-shrink: 0;
+        }
+        .hero-avatar.right {
+            background: radial-gradient(circle at 30% 30%, var(--marvel-blue-light), var(--marvel-blue));
+        }
+
+        .form-banner { padding: 5px 20px 10px 20px; text-align: center; }
+        .form-banner h2 {
+            font-family: 'Montserrat', sans-serif; font-size: 19px; font-weight: 900;
+            color: var(--marvel-gold); margin-bottom: 5px; letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .form-banner p { font-size: 12px; color: var(--marvel-silver); }
+
+        .form-content { padding: 10px 25px 25px 25px; }
+
+        .input-group { margin-bottom: 12px; position: relative; }
+        .input-group label {
+            display: flex; align-items: center; gap: 6px;
+            font-size: 10px; font-weight: 800; margin-bottom: 5px;
+            text-transform: uppercase; color: var(--marvel-gold-light);
+            letter-spacing: 0.6px;
+        }
+        .input-group label .icon { font-size: 13px; }
+
+        .form-control {
+            width: 100%; padding: 12px; border: 1.5px solid #3A3F4B;
+            border-radius: 10px; background-color: #1E222C;
+            color: var(--marvel-white); font-size: 14px; outline: none;
+            transition: 0.2s; font-family: 'Inter', sans-serif;
+        }
+        .form-control::placeholder { color: #6B7280; }
+        .form-control:focus {
+            border-color: var(--marvel-gold);
+            background-color: #252A36;
+            box-shadow: 0 0 0 3px rgba(245,183,0,0.15);
+        }
+
+        /* Gender Select */
+        .gender-options { display: flex; gap: 10px; }
+        .gender-option {
+            flex: 1; position: relative;
+        }
+        .gender-option input { position: absolute; opacity: 0; width: 0; height: 0; }
+        .gender-option label {
+            display: flex; justify-content: center; align-items: center; gap: 6px;
+            padding: 11px 8px; border-radius: 10px;
+            background: #1E222C; border: 1.5px solid #3A3F4B;
+            color: var(--marvel-silver); font-size: 12px; font-weight: 700;
+            cursor: pointer; transition: 0.2s; margin: 0;
+            text-transform: none; letter-spacing: 0;
+        }
+        .gender-option input:checked + label {
+            background: linear-gradient(135deg, var(--marvel-red), var(--marvel-dark-red));
+            border-color: var(--marvel-gold);
+            color: #fff;
+            box-shadow: 0 0 14px rgba(237,29,36,0.4);
+        }
+        .gender-option label .icon { font-size: 14px; }
+
+        /* Date input styling */
+        input[type="date"].form-control { color-scheme: dark; }
+
+        #ref-trigger {
+            color: var(--marvel-gold); font-size: 12px; font-weight: 800;
+            cursor: pointer; display: block; margin: 10px 0;
+            text-decoration: underline; text-underline-offset: 3px;
+        }
         #ref-field { display: none; }
-        #no-ref-link { display: block; font-size: 11px; color: var(--error-red); cursor: pointer; text-align: right; margin-top: 4px; font-weight: 600; }
+        #no-ref-link {
+            display: block; font-size: 11px; color: var(--marvel-red);
+            cursor: pointer; text-align: right; margin-top: 4px; font-weight: 700;
+        }
 
-        .terms-group { display: flex; align-items: center; gap: 10px; font-size: 12px; margin: 15px 0; color: #7F8C8D; }
-        .terms-group input { width: 18px; height: 18px; accent-color: var(--brand-green); cursor: pointer; }
-        #u-terms-link { color: var(--brand-green); font-weight: 700; text-decoration: underline; cursor: pointer; }
+        .terms-group {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 12px; margin: 15px 0; color: var(--marvel-silver);
+        }
+        .terms-group input {
+            width: 18px; height: 18px; accent-color: var(--marvel-red); cursor: pointer;
+        }
+        #u-terms-link {
+            color: var(--marvel-gold); font-weight: 800;
+            text-decoration: underline; cursor: pointer;
+        }
 
-        .btn-register { width: 100%; padding: 16px; background-color: var(--brand-green); color: white; border: none; border-radius: 12px; font-size: 16px; font-family: 'Montserrat', sans-serif; font-weight: 700; cursor: pointer; transition: 0.3s; }
-        .btn-register:disabled { background-color: #95A5A6; cursor: not-allowed; opacity: 0.7; }
+        .btn-register {
+            width: 100%; padding: 16px;
+            background: linear-gradient(135deg, var(--marvel-red) 0%, var(--marvel-dark-red) 100%);
+            color: #fff; border: 2px solid var(--marvel-gold);
+            border-radius: 12px; font-size: 16px;
+            font-family: 'Montserrat', sans-serif; font-weight: 900;
+            cursor: pointer; transition: 0.3s; letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 6px 20px rgba(237,29,36,0.4);
+        }
+        .btn-register:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(237,29,36,0.6);
+        }
+        .btn-register:disabled {
+            background: #4A4F5A; cursor: not-allowed; opacity: 0.6;
+            border-color: #666; box-shadow: none;
+        }
         .btn-register:active:not(:disabled) { transform: scale(0.98); }
 
-        .form-footer { text-align: center; padding: 20px; font-size: 13px; background: #F9F9F9; border-top: 1px solid #EEE; }
-        .form-footer a { color: var(--brand-green); text-decoration: none; font-weight: 700; }
-        #error-msg { color: var(--error-red); font-size: 10px; font-weight: 700; margin-top: 5px; display: none; }
+        .form-footer {
+            text-align: center; padding: 20px; font-size: 13px;
+            background: #12151C; border-top: 1px solid rgba(245,183,0,0.2);
+            color: var(--marvel-silver);
+        }
+        .form-footer a {
+            color: var(--marvel-gold); text-decoration: none; font-weight: 800;
+        }
+        .form-footer a:hover { text-decoration: underline; }
+
+        #error-msg {
+            color: var(--error-red); font-size: 10px; font-weight: 800;
+            margin-top: 5px; display: none;
+        }
 
         /* 📜 Modal Styling */
-        .modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); backdrop-filter: blur(3px); }
-        .modal-content { background-color: #fff; margin: 15% auto; width: 90%; max-width: 380px; border-radius: 16px; overflow: hidden; }
-        .modal-header { background: var(--brand-green); color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; }
-        .modal-body { padding: 20px; max-height: 300px; overflow-y: auto; font-size: 13px; line-height: 1.6; }
-        .btn-close-modal { width: 100%; padding: 12px; background: var(--brand-green); color: white; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
+        .modal {
+            display: none; position: fixed; z-index: 9999; left: 0; top: 0;
+            width: 100%; height: 100%; background-color: rgba(0,0,0,0.75);
+            backdrop-filter: blur(4px);
+        }
+        .modal-content {
+            background-color: #1C1F26; margin: 15% auto; width: 90%; max-width: 380px;
+            border-radius: 16px; overflow: hidden;
+            border: 2px solid var(--marvel-gold);
+            box-shadow: 0 0 40px rgba(245,183,0,0.3);
+        }
+        .modal-header {
+            background: linear-gradient(135deg, var(--marvel-red), var(--marvel-dark-red));
+            color: white; padding: 15px;
+            display: flex; justify-content: space-between; align-items: center;
+            font-family: 'Montserrat', sans-serif; font-weight: 900;
+        }
+        .modal-body {
+            padding: 20px; max-height: 300px; overflow-y: auto;
+            font-size: 13px; line-height: 1.6; color: var(--marvel-silver);
+        }
+        .modal-body strong { color: var(--marvel-gold); }
+        .btn-close-modal {
+            width: 100%; padding: 12px;
+            background: linear-gradient(135deg, var(--marvel-gold), #C49000);
+            color: var(--marvel-black); border: none; border-radius: 8px;
+            font-weight: 900; cursor: pointer; font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+
+        /* 🎬 Subtle comic pulse on the outer layer */
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 20px 50px rgba(0,0,0,0.7), 0 0 40px rgba(237,29,36,0.25); }
+            50% { box-shadow: 0 20px 50px rgba(0,0,0,0.7), 0 0 55px rgba(245,183,0,0.35); }
+        }
+        .register-outer-layer { animation: glowPulse 4s ease-in-out infinite; }
     </style>
 </head>
 <body>
@@ -124,47 +317,95 @@
 
     <div class="register-outer-layer">
         <div class="login-container">
+
+            <!-- 🦸 CHIBI MARVEL CHARACTER SLOTS (replace emoji with <img> later) -->
+            <div class="hero-header">
+                <div class="hero-avatar" id="chibi-left" title="Chibi Hero Slot (Left)">
+                    🦸‍♂️
+                </div>
+                <div class="hero-avatar right" id="chibi-right" title="Chibi Hero Slot (Right)">
+                    🦸‍♀️
+                </div>
+            </div>
+
             <div class="form-banner">
-                <h2>Join the Community ✨</h2>
-                <p>Register your account to start managing your wealth professionally.</p>
+                <h2>⚡ Join the Community ⚡</h2>
+                <p>Register your account to start managing your wealth like a hero.</p>
             </div>
 
             <div class="form-content">
                 <form id="regForm">
+
+                    <!-- 📱 MOBILE NUMBER (replaces email) -->
                     <div class="input-group">
-                        <label>Full Name</label>
-                        <input type="text" class="form-control" id="u-name" required placeholder="Juan Dela Cruz">
+                        <label><span class="icon">📱</span> Mobile Number</label>
+                        <input type="tel" class="form-control" id="u-mobile" required
+                               pattern="[0-9]{11}" maxlength="11"
+                               placeholder="09XXXXXXXXX">
                     </div>
 
+                    <!-- 🧑 FULL NAME -->
                     <div class="input-group">
-                        <label>Email Address</label>
-                        <input type="email" class="form-control" id="u-email" required placeholder="example@gmail.com">
+                        <label><span class="icon">🧑</span> Full Name</label>
+                        <input type="text" class="form-control" id="u-name" required
+                               placeholder="Juan Dela Cruz">
                     </div>
 
+                    <!-- 🔒 PASSWORD -->
                     <div class="input-group">
-                        <label>Password</label>
-                        <input type="password" class="form-control" id="u-pass" required minlength="6" placeholder="At least 6 characters">
+                        <label><span class="icon">🔒</span> Password</label>
+                        <input type="password" class="form-control" id="u-pass" required
+                               minlength="6" placeholder="At least 6 characters">
                     </div>
 
+                    <!-- 🔐 CONFIRM PASSWORD -->
                     <div class="input-group">
-                        <label>Confirm Password</label>
-                        <input type="password" class="form-control" id="u-cpass" required placeholder="Re-type password">
+                        <label><span class="icon">🔐</span> Confirm Password</label>
+                        <input type="password" class="form-control" id="u-cpass" required
+                               placeholder="Re-type password">
                         <span id="error-msg">⚠️ Passwords do not match!</span>
                     </div>
 
+                    <!-- ⚧ GENDER -->
+                    <div class="input-group">
+                        <label><span class="icon">⚧</span> Gender</label>
+                        <div class="gender-options">
+                            <div class="gender-option">
+                                <input type="radio" id="g-male" name="gender" value="Male" required>
+                                <label for="g-male"><span class="icon">♂️</span> Male</label>
+                            </div>
+                            <div class="gender-option">
+                                <input type="radio" id="g-female" name="gender" value="Female">
+                                <label for="g-female"><span class="icon">♀️</span> Female</label>
+                            </div>
+                            <div class="gender-option">
+                                <input type="radio" id="g-other" name="gender" value="Other">
+                                <label for="g-other"><span class="icon">🌈</span> Other</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 🎂 BIRTHDAY -->
+                    <div class="input-group">
+                        <label><span class="icon">🎂</span> Birthday</label>
+                        <input type="date" class="form-control" id="u-bday" required>
+                    </div>
+
+                    <!-- 🎁 REFERRAL -->
                     <span id="ref-trigger">+ May Referral Code?</span>
                     <div class="input-group" id="ref-field">
-                        <label>Referral Code</label>
+                        <label><span class="icon">🎁</span> Referral Code</label>
                         <input type="text" class="form-control" id="u-ref" placeholder="Enter code">
                         <span id="no-ref-link">Huwag na mag-code</span>
                     </div>
 
+                    <!-- ✅ TERMS -->
                     <div class="terms-group">
                         <input type="checkbox" id="u-terms" required>
                         <label for="u-terms">I agree to the <span id="u-terms-link">Terms of Service</span></label>
                     </div>
 
-                    <button type="submit" class="btn-register" id="submitBtn">SUMALI NA! ✨</button>
+                    <button type="submit" class="btn-register" id="submitBtn">SUMALI NA! ⚡</button>
                 </form>
             </div>
 
@@ -174,18 +415,22 @@
         </div>
     </div>
 
+    <!-- 📜 TOS MODAL -->
     <div id="tos-modal" class="modal">
         <div class="modal-content">
-            <div class="modal-header"><h3>Terms of Service</h3></div>
+            <div class="modal-header"><h3>⚖️ Terms of Service</h3></div>
             <div class="modal-body">
                 <p>1. <strong>One Account:</strong> Isang account lang bawat tao.</p>
                 <p>2. <strong>Savings:</strong> Ang benefits ay makukuha pagkatapos ng cycle.</p>
                 <p>3. <strong>Privacy:</strong> Secured ang data mo sa IponHub.</p>
             </div>
-            <div style="padding:15px"><button type="button" class="btn-close-modal" id="agree-btn">NAINTINDIHAN KO</button></div>
+            <div style="padding:15px">
+                <button type="button" class="btn-close-modal" id="agree-btn">NAINTINDIHAN KO</button>
+            </div>
         </div>
     </div>
 
+    <!-- 🔥 FIREBASE (same project, mobile-based auth) -->
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
@@ -230,8 +475,13 @@
                 const data = await resp.json();
                 if (data.weather[0].main.includes('Rain') || data.weather[0].main.includes('Thunder')) {
                     rain.classList.add('active');
-                    if(data.weather[0].main.includes('Thunder')) {
-                        setInterval(() => { if (Math.random() > 0.8) { lightning.style.animation = 'flashAnim 0.4s ease-out'; setTimeout(() => lightning.style.animation = '', 400); } }, 5000);
+                    if (data.weather[0].main.includes('Thunder')) {
+                        setInterval(() => {
+                            if (Math.random() > 0.8) {
+                                lightning.style.animation = 'flashAnim 0.4s ease-out';
+                                setTimeout(() => lightning.style.animation = '', 400);
+                            }
+                        }, 5000);
                     }
                 }
             } catch (e) {}
@@ -240,44 +490,61 @@
 
         // 🛠️ FORM INTERACTION
         refTrigger.onclick = () => { refField.style.display = 'block'; refTrigger.style.display = 'none'; };
-        noRefLink.onclick = () => { refField.style.display = 'none'; refTrigger.style.display = 'block'; document.getElementById('u-ref').value = ""; };
+        noRefLink.onclick = () => {
+            refField.style.display = 'none';
+            refTrigger.style.display = 'block';
+            document.getElementById('u-ref').value = "";
+        };
         document.getElementById("u-terms-link").onclick = () => modal.style.display = "block";
         document.getElementById("agree-btn").onclick = () => modal.style.display = "none";
 
-        function validate() { errorMsg.style.display = (cpass.value.length > 0 && pass.value !== cpass.value) ? 'block' : 'none'; }
-        pass.oninput = validate; cpass.oninput = validate;
+        function validate() {
+            errorMsg.style.display = (cpass.value.length > 0 && pass.value !== cpass.value) ? 'block' : 'none';
+        }
+        pass.oninput = validate;
+        cpass.oninput = validate;
 
-        // 🚀 FIREBASE REGISTRATION LOGIC
+        // 🚀 FIREBASE REGISTRATION LOGIC (mobile-based)
         regForm.onsubmit = async (e) => {
             e.preventDefault();
-            
-            const fullName = document.getElementById('u-name').value;
-            const email = document.getElementById('u-email').value;
+
+            const mobile = document.getElementById('u-mobile').value.trim();
+            const fullName = document.getElementById('u-name').value.trim();
             const password = pass.value;
             const confirmPass = cpass.value;
             const refCode = document.getElementById('u-ref').value || "NONE";
+            const genderEl = document.querySelector('input[name="gender"]:checked');
+            const gender = genderEl ? genderEl.value : "";
+            const birthday = document.getElementById('u-bday').value;
 
             if (password !== confirmPass) return;
+            if (!/^[0-9]{11}$/.test(mobile)) {
+                alert("Mali: Mobile number dapat 11 digits (09XXXXXXXXX).");
+                return;
+            }
 
             // Start Loading State
             submitBtn.disabled = true;
             submitBtn.innerText = "Sinasali ka na... ⏳";
 
             try {
-                // 1. Create Account in Auth
-                const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+                // 🔐 Firebase phone-style signup via email shim (mobile@iponhub.local)
+                // NOTE: Firebase Auth requires email/password. We fake the email using the mobile number.
+                const fakeEmail = mobile + "@iponhub.local";
+                const userCredential = await auth.createUserWithEmailAndPassword(fakeEmail, password);
                 const user = userCredential.user;
 
                 // 2. Setup Database Node
                 const userData = {
                     full_name: fullName,
-                    email: email,
-                    nick_name: "", 
-                    bday: "",
+                    mobile: mobile,
+                    gender: gender,
+                    bday: birthday,
+                    nick_name: "",
                     account_status: "Free",
                     balance: 0,
                     referral_code_used: refCode,
-                    my_referral_code: fullName.substring(0,3).toUpperCase() + Math.floor(1000 + Math.random() * 9000),
+                    my_referral_code: fullName.substring(0, 3).toUpperCase() + Math.floor(1000 + Math.random() * 9000),
                     role: "user",
                     created_at: new Date().toISOString()
                 };
@@ -285,13 +552,13 @@
                 // 3. Save to Realtime Database
                 await db.ref('users/' + user.uid).set(userData);
 
-                alert("Welcome sa IponHub, " + fullName + "! ✨");
+                alert("Welcome sa IponHub, " + fullName + "! ⚡🦸");
                 window.location.href = "dashboard.html";
 
             } catch (error) {
                 alert("Mali: " + error.message);
                 submitBtn.disabled = false;
-                submitBtn.innerText = "SUMALI NA! ✨";
+                submitBtn.innerText = "SUMALI NA! ⚡";
             }
         };
     </script>
