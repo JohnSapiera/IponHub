@@ -8,49 +8,59 @@
 
     <style>
         :root {
-            /* 🎬 MARVEL CINEMATIC PALETTE */
-            --marvel-red: #ED1D24;
-            --marvel-dark-red: #B71C1C;
-            --marvel-gold: #F5B700;
-            --marvel-gold-light: #FFD54F;
-            --marvel-blue: #1A237E;
-            --marvel-blue-light: #3949AB;
-            --marvel-black: #0B0E14;
-            --marvel-charcoal: #1C1F26;
-            --marvel-steel: #2A2E38;
-            --marvel-white: #F5F5F5;
-            --marvel-silver: #B0BEC5;
+            /* 🌌 COSMIC SUPERHERO — LIGHT BRIGHT MODE */
+            --bg-bright: #F4F6FF;
+            --bg-bright-2: #EEF1FC;
+            --bg-card: #FFFFFF;
 
-            --white: #ffffff;
-            --neon-green: #39FF14;
-            --brand-green: #2E7D32;
+            --crimson: #E62429;
+            --scarlet: #B91C1C;
+
+            --royal-blue: #1D4ED8;
+            --cyan: #38BDF8;
+
+            --nebula-violet: #7E22CE;
+            --nebula-pink: #DB2777;
+
+            --amber: #F59E0B;
+            --gold: #FBBF24;
+
+            --text-dark: #14172A;
+            --text-slate: #4B5270;
+            --slate-border: #D6DBF0;
+            --slate-muted: #7A82A0;
+
+            /* kept for cover/weather + logo code (UNCHANGED) */
             --logo-red: #EA4335;
             --logo-yellow: #FBBC05;
             --logo-blue: #4285F4;
             --cloud-shadow: rgba(129, 212, 250, 0.6);
             --sky-top: #40C4FF;
             --sky-bottom: #B3E5FC;
-            --error-red: #E74C3C;
+            --error-red: #E62429;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Inter', sans-serif;
-            background: radial-gradient(circle at 50% 0%, #1A1F2B 0%, #0B0E14 70%);
+            background:
+                radial-gradient(ellipse at 15% 0%, rgba(126,34,206,0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 85% 8%, rgba(29,78,216,0.10) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 100%, rgba(230,36,41,0.07) 0%, transparent 55%),
+                linear-gradient(180deg, var(--bg-bright) 0%, var(--bg-bright-2) 100%);
+            background-attachment: fixed;
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            display: flex; flex-direction: column; align-items: center;
             overflow-x: hidden;
-            color: var(--marvel-white);
+            color: var(--text-dark);
         }
 
-        /* 🌦️ WEATHER COVER — Marvel Sky */
+        /* 🌦️ WEATHER COVER — UNCHANGED */
         .cover-area {
             width: 100%; height: 160px; position: relative; z-index: 1;
-            border-top: 5px solid var(--marvel-gold);
-            border-bottom: 5px solid var(--marvel-gold);
+            border-top: 5px solid var(--white, #fff);
+            border-bottom: 5px solid var(--white, #fff);
             background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
             overflow: hidden; transition: all 1.5s ease;
         }
@@ -68,7 +78,7 @@
         @keyframes rainDrop { from { transform: translateY(-25px); } to { transform: translateY(25px); } }
 
         .vector-cloud {
-            position: absolute; background: var(--white); border-radius: 50px;
+            position: absolute; background: #ffffff; border-radius: 50px;
             box-shadow: inset 0 -15px 0 var(--cloud-shadow); animation: vectorMove var(--speed) linear infinite;
         }
         .vector-cloud::before, .vector-cloud::after { content: ''; position: absolute; background: inherit; border-radius: 50%; box-shadow: inherit; }
@@ -77,28 +87,27 @@
         .v1::after { width: 70px; height: 70px; top: -30px; right: 20px; }
         @keyframes vectorMove { from { transform: translateX(-100px); } to { transform: translateX(calc(100vw + 300px)); } }
 
-        /* 📱 MINI TABLET — Marvel Frame */
+        /* 📱 MINI TABLET — light frame, hero accents */
         .mini-tablet {
-            background: linear-gradient(145deg, var(--marvel-gold), #C49000);
+            background: linear-gradient(145deg, var(--text-dark), #2A2F4A);
             width: 138px; height: 82px; border-radius: 12px; padding: 5px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.6), 0 0 25px rgba(245,183,0,0.35);
+            box-shadow: 0 15px 35px rgba(20,23,42,0.35), 0 0 22px rgba(230,36,41,0.30);
             display: flex; justify-content: center; align-items: center;
             position: relative; z-index: 5; margin-top: -41px;
         }
         .tablet-screen {
-            background: var(--marvel-black); width: 100%; height: 100%; border-radius: 9px;
+            background: #ffffff; width: 100%; height: 100%; border-radius: 9px;
             display: flex; justify-content: center; align-items: center;
-            border: 0.5px solid var(--marvel-gold); overflow: hidden; position: relative;
+            border: 0.5px solid #000; overflow: hidden; position: relative;
         }
 
         .brand-wrapper { position: relative; display: inline-block; }
         .brand-name {
-            font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 25px;
-            letter-spacing: -1.5px; color: var(--marvel-gold); position: relative; z-index: 1;
-            text-shadow: 0 0 10px rgba(245,183,0,0.5);
+            font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 25px;
+            letter-spacing: -1.5px; color: #2E7D32; position: relative; z-index: 1;
         }
-        .brand-name .h-red { color: var(--marvel-red); }
-        .brand-name .u-yellow { color: var(--marvel-gold-light); }
+        .brand-name .h-red { color: var(--logo-red); }
+        .brand-name .u-yellow { color: var(--logo-yellow); }
         .brand-name .b-blue { color: var(--logo-blue); }
 
         .shine-overlay {
@@ -109,45 +118,53 @@
         }
         @keyframes brandShine { 0% { background-position: 200% 0; } 45% { background-position: -100% 0; } 100% { background-position: -100% 0; } }
 
-        /* 📦 FORM STYLING — Marvel Cinematic */
+        /* 📦 FORM STYLING — light bright cosmic */
         .register-outer-layer {
             width: 92%; max-width: 420px; margin-top: 30px; margin-bottom: 50px;
-            background: linear-gradient(135deg, var(--marvel-red) 0%, var(--marvel-gold) 100%);
+            background: linear-gradient(135deg, var(--crimson) 0%, var(--nebula-violet) 50%, var(--royal-blue) 100%);
             padding: 4px; border-radius: 24px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.7), 0 0 40px rgba(237,29,36,0.25);
+            box-shadow: 0 20px 45px rgba(20,23,42,0.18), 0 0 30px rgba(230,36,41,0.18);
             z-index: 10;
+            animation: glowPulse 4s ease-in-out infinite;
+        }
+        @keyframes glowPulse {
+            0%,100% { box-shadow: 0 20px 45px rgba(20,23,42,0.18), 0 0 30px rgba(230,36,41,0.18); }
+            50% { box-shadow: 0 20px 45px rgba(20,23,42,0.18), 0 0 42px rgba(126,34,206,0.28); }
         }
 
         .login-container {
-            background: linear-gradient(180deg, #1C1F26 0%, #12151C 100%);
+            background: var(--bg-card);
             border-radius: 20px; overflow: hidden;
-            border: 1px solid rgba(245,183,0,0.25);
+            border: 1px solid var(--slate-border);
         }
 
-        /* 🦸 HERO HEADER */
+        /* 🦸 HERO HEADER — chibi slots */
         .hero-header {
             display: flex; justify-content: center; align-items: center; gap: 14px;
             padding: 22px 20px 8px 20px;
         }
         .hero-avatar {
             width: 58px; height: 58px; border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, var(--marvel-red), var(--marvel-dark-red));
-            border: 3px solid var(--marvel-gold);
+            background: radial-gradient(circle at 30% 30%, var(--crimson), var(--scarlet));
+            border: 3px solid var(--gold);
             display: flex; justify-content: center; align-items: center;
-            font-size: 30px; box-shadow: 0 0 18px rgba(245,183,0,0.5);
+            font-size: 30px;
+            box-shadow: 0 0 18px rgba(251,191,36,0.55);
             flex-shrink: 0;
         }
         .hero-avatar.right {
-            background: radial-gradient(circle at 30% 30%, var(--marvel-blue-light), var(--marvel-blue));
+            background: radial-gradient(circle at 30% 30%, var(--cyan), var(--royal-blue));
+            box-shadow: 0 0 18px rgba(56,189,248,0.55);
         }
 
         .form-banner { padding: 5px 20px 10px 20px; text-align: center; }
         .form-banner h2 {
             font-family: 'Montserrat', sans-serif; font-size: 19px; font-weight: 900;
-            color: var(--marvel-gold); margin-bottom: 5px; letter-spacing: 0.5px;
+            color: var(--text-dark); margin-bottom: 5px; letter-spacing: 0.5px;
             text-transform: uppercase;
         }
-        .form-banner p { font-size: 12px; color: var(--marvel-silver); }
+        .form-banner h2 .accent { color: var(--crimson); }
+        .form-banner p { font-size: 12px; color: var(--slate-muted); }
 
         .form-content { padding: 10px 25px 25px 25px; }
 
@@ -155,99 +172,97 @@
         .input-group label {
             display: flex; align-items: center; gap: 6px;
             font-size: 10px; font-weight: 800; margin-bottom: 5px;
-            text-transform: uppercase; color: var(--marvel-gold-light);
+            text-transform: uppercase; color: var(--royal-blue);
             letter-spacing: 0.6px;
         }
         .input-group label .icon { font-size: 13px; }
 
         .form-control {
-            width: 100%; padding: 12px; border: 1.5px solid #3A3F4B;
-            border-radius: 10px; background-color: #1E222C;
-            color: var(--marvel-white); font-size: 14px; outline: none;
+            width: 100%; padding: 12px; border: 1.5px solid var(--slate-border);
+            border-radius: 10px; background-color: #F7F9FF;
+            color: var(--text-dark); font-size: 14px; outline: none;
             transition: 0.2s; font-family: 'Inter', sans-serif;
         }
-        .form-control::placeholder { color: #6B7280; }
+        .form-control::placeholder { color: #9AA2BE; }
         .form-control:focus {
-            border-color: var(--marvel-gold);
-            background-color: #252A36;
-            box-shadow: 0 0 0 3px rgba(245,183,0,0.15);
+            border-color: var(--cyan);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(56,189,248,0.18);
         }
 
-        /* Gender Select */
+        /* Gender Select — bright cards */
         .gender-options { display: flex; gap: 10px; }
-        .gender-option {
-            flex: 1; position: relative;
-        }
+        .gender-option { flex: 1; position: relative; }
         .gender-option input { position: absolute; opacity: 0; width: 0; height: 0; }
         .gender-option label {
             display: flex; justify-content: center; align-items: center; gap: 6px;
             padding: 11px 8px; border-radius: 10px;
-            background: #1E222C; border: 1.5px solid #3A3F4B;
-            color: var(--marvel-silver); font-size: 12px; font-weight: 700;
+            background: #F7F9FF; border: 1.5px solid var(--slate-border);
+            color: var(--text-slate); font-size: 12px; font-weight: 700;
             cursor: pointer; transition: 0.2s; margin: 0;
             text-transform: none; letter-spacing: 0;
         }
         .gender-option input:checked + label {
-            background: linear-gradient(135deg, var(--marvel-red), var(--marvel-dark-red));
-            border-color: var(--marvel-gold);
+            background: linear-gradient(135deg, var(--crimson), var(--scarlet));
+            border-color: var(--gold);
             color: #fff;
-            box-shadow: 0 0 14px rgba(237,29,36,0.4);
+            box-shadow: 0 0 14px rgba(230,36,41,0.35);
         }
         .gender-option label .icon { font-size: 14px; }
 
-        /* Date input styling */
-        input[type="date"].form-control { color-scheme: dark; }
+        input[type="date"].form-control { color-scheme: light; }
 
         #ref-trigger {
-            color: var(--marvel-gold); font-size: 12px; font-weight: 800;
+            color: var(--nebula-violet); font-size: 12px; font-weight: 800;
             cursor: pointer; display: block; margin: 10px 0;
             text-decoration: underline; text-underline-offset: 3px;
         }
         #ref-field { display: none; }
         #no-ref-link {
-            display: block; font-size: 11px; color: var(--marvel-red);
+            display: block; font-size: 11px; color: var(--crimson);
             cursor: pointer; text-align: right; margin-top: 4px; font-weight: 700;
         }
 
         .terms-group {
             display: flex; align-items: center; gap: 10px;
-            font-size: 12px; margin: 15px 0; color: var(--marvel-silver);
+            font-size: 12px; margin: 15px 0; color: var(--text-slate);
         }
         .terms-group input {
-            width: 18px; height: 18px; accent-color: var(--marvel-red); cursor: pointer;
+            width: 18px; height: 18px; accent-color: var(--crimson); cursor: pointer;
         }
         #u-terms-link {
-            color: var(--marvel-gold); font-weight: 800;
+            color: var(--royal-blue); font-weight: 800;
             text-decoration: underline; cursor: pointer;
         }
 
         .btn-register {
             width: 100%; padding: 16px;
-            background: linear-gradient(135deg, var(--marvel-red) 0%, var(--marvel-dark-red) 100%);
-            color: #fff; border: 2px solid var(--marvel-gold);
+            background: linear-gradient(135deg, var(--crimson) 0%, var(--nebula-pink) 100%);
+            color: #fff; border: 2px solid var(--gold);
             border-radius: 12px; font-size: 16px;
             font-family: 'Montserrat', sans-serif; font-weight: 900;
             cursor: pointer; transition: 0.3s; letter-spacing: 1px;
             text-transform: uppercase;
-            box-shadow: 0 6px 20px rgba(237,29,36,0.4);
+            box-shadow: 0 6px 20px rgba(230,36,41,0.35);
         }
         .btn-register:hover:not(:disabled) {
             transform: translateY(-2px);
-            box-shadow: 0 10px 28px rgba(237,29,36,0.6);
+            box-shadow: 0 10px 28px rgba(230,36,41,0.5);
         }
         .btn-register:disabled {
-            background: #4A4F5A; cursor: not-allowed; opacity: 0.6;
-            border-color: #666; box-shadow: none;
+            background: #C7CCE0; cursor: not-allowed; opacity: 0.7;
+            border-color: #B5BBCF; box-shadow: none;
+            color: #6B7391;
         }
         .btn-register:active:not(:disabled) { transform: scale(0.98); }
 
         .form-footer {
             text-align: center; padding: 20px; font-size: 13px;
-            background: #12151C; border-top: 1px solid rgba(245,183,0,0.2);
-            color: var(--marvel-silver);
+            background: #F7F9FF; border-top: 1px solid var(--slate-border);
+            color: var(--text-slate);
         }
         .form-footer a {
-            color: var(--marvel-gold); text-decoration: none; font-weight: 800;
+            color: var(--crimson); text-decoration: none; font-weight: 800;
         }
         .form-footer a:hover { text-decoration: underline; }
 
@@ -256,43 +271,36 @@
             margin-top: 5px; display: none;
         }
 
-        /* 📜 Modal Styling */
+        /* 📜 Modal — light */
         .modal {
             display: none; position: fixed; z-index: 9999; left: 0; top: 0;
-            width: 100%; height: 100%; background-color: rgba(0,0,0,0.75);
+            width: 100%; height: 100%; background-color: rgba(20,23,42,0.45);
             backdrop-filter: blur(4px);
         }
         .modal-content {
-            background-color: #1C1F26; margin: 15% auto; width: 90%; max-width: 380px;
+            background-color: #ffffff; margin: 15% auto; width: 90%; max-width: 380px;
             border-radius: 16px; overflow: hidden;
-            border: 2px solid var(--marvel-gold);
-            box-shadow: 0 0 40px rgba(245,183,0,0.3);
+            border: 2px solid var(--slate-border);
+            box-shadow: 0 0 40px rgba(126,34,206,0.25);
         }
         .modal-header {
-            background: linear-gradient(135deg, var(--marvel-red), var(--marvel-dark-red));
+            background: linear-gradient(135deg, var(--crimson), var(--nebula-violet));
             color: white; padding: 15px;
             display: flex; justify-content: space-between; align-items: center;
             font-family: 'Montserrat', sans-serif; font-weight: 900;
         }
         .modal-body {
             padding: 20px; max-height: 300px; overflow-y: auto;
-            font-size: 13px; line-height: 1.6; color: var(--marvel-silver);
+            font-size: 13px; line-height: 1.6; color: var(--text-slate);
         }
-        .modal-body strong { color: var(--marvel-gold); }
+        .modal-body strong { color: var(--crimson); }
         .btn-close-modal {
             width: 100%; padding: 12px;
-            background: linear-gradient(135deg, var(--marvel-gold), #C49000);
-            color: var(--marvel-black); border: none; border-radius: 8px;
+            background: linear-gradient(135deg, var(--gold), var(--amber));
+            color: var(--text-dark); border: none; border-radius: 8px;
             font-weight: 900; cursor: pointer; font-family: 'Montserrat', sans-serif;
             text-transform: uppercase; letter-spacing: 0.5px;
         }
-
-        /* 🎬 Subtle comic pulse on the outer layer */
-        @keyframes glowPulse {
-            0%, 100% { box-shadow: 0 20px 50px rgba(0,0,0,0.7), 0 0 40px rgba(237,29,36,0.25); }
-            50% { box-shadow: 0 20px 50px rgba(0,0,0,0.7), 0 0 55px rgba(245,183,0,0.35); }
-        }
-        .register-outer-layer { animation: glowPulse 4s ease-in-out infinite; }
     </style>
 </head>
 <body>
@@ -318,47 +326,38 @@
     <div class="register-outer-layer">
         <div class="login-container">
 
-            <!-- 🦸 CHIBI MARVEL CHARACTER SLOTS (replace emoji with <img> later) -->
+            <!-- 🦸 CHIBI MARVEL CHARACTER SLOTS -->
             <div class="hero-header">
-                <div class="hero-avatar" id="chibi-left" title="Chibi Hero Slot (Left)">
-                    🦸‍♂️
-                </div>
-                <div class="hero-avatar right" id="chibi-right" title="Chibi Hero Slot (Right)">
-                    🦸‍♀️
-                </div>
+                <div class="hero-avatar" id="chibi-left" title="Chibi Hero Slot (Left)">🦸‍♂️</div>
+                <div class="hero-avatar right" id="chibi-right" title="Chibi Hero Slot (Right)">🦸‍♀️</div>
             </div>
 
             <div class="form-banner">
-                <h2>⚡ Join the Community ⚡</h2>
+                <h2><span class="accent">⚡</span> Join the Community <span class="accent">⚡</span></h2>
                 <p>Register your account to start managing your wealth like a hero.</p>
             </div>
 
             <div class="form-content">
                 <form id="regForm">
 
-                    <!-- 📱 MOBILE NUMBER (replaces email) -->
                     <div class="input-group">
                         <label><span class="icon">📱</span> Mobile Number</label>
                         <input type="tel" class="form-control" id="u-mobile" required
-                               pattern="[0-9]{11}" maxlength="11"
-                               placeholder="09XXXXXXXXX">
+                               pattern="[0-9]{11}" maxlength="11" placeholder="09XXXXXXXXX">
                     </div>
 
-                    <!-- 🧑 FULL NAME -->
                     <div class="input-group">
                         <label><span class="icon">🧑</span> Full Name</label>
                         <input type="text" class="form-control" id="u-name" required
                                placeholder="Juan Dela Cruz">
                     </div>
 
-                    <!-- 🔒 PASSWORD -->
                     <div class="input-group">
                         <label><span class="icon">🔒</span> Password</label>
                         <input type="password" class="form-control" id="u-pass" required
                                minlength="6" placeholder="At least 6 characters">
                     </div>
 
-                    <!-- 🔐 CONFIRM PASSWORD -->
                     <div class="input-group">
                         <label><span class="icon">🔐</span> Confirm Password</label>
                         <input type="password" class="form-control" id="u-cpass" required
@@ -366,7 +365,6 @@
                         <span id="error-msg">⚠️ Passwords do not match!</span>
                     </div>
 
-                    <!-- ⚧ GENDER -->
                     <div class="input-group">
                         <label><span class="icon">⚧</span> Gender</label>
                         <div class="gender-options">
@@ -385,13 +383,11 @@
                         </div>
                     </div>
 
-                    <!-- 🎂 BIRTHDAY -->
                     <div class="input-group">
                         <label><span class="icon">🎂</span> Birthday</label>
                         <input type="date" class="form-control" id="u-bday" required>
                     </div>
 
-                    <!-- 🎁 REFERRAL -->
                     <span id="ref-trigger">+ May Referral Code?</span>
                     <div class="input-group" id="ref-field">
                         <label><span class="icon">🎁</span> Referral Code</label>
@@ -399,7 +395,6 @@
                         <span id="no-ref-link">Huwag na mag-code</span>
                     </div>
 
-                    <!-- ✅ TERMS -->
                     <div class="terms-group">
                         <input type="checkbox" id="u-terms" required>
                         <label for="u-terms">I agree to the <span id="u-terms-link">Terms of Service</span></label>
@@ -415,7 +410,6 @@
         </div>
     </div>
 
-    <!-- 📜 TOS MODAL -->
     <div id="tos-modal" class="modal">
         <div class="modal-content">
             <div class="modal-header"><h3>⚖️ Terms of Service</h3></div>
@@ -430,13 +424,11 @@
         </div>
     </div>
 
-    <!-- 🔥 FIREBASE (same project, mobile-based auth) -->
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 
     <script>
-        // ⚙️ FIREBASE CONFIG
         const firebaseConfig = {
             apiKey: "AIzaSyBbZ3i40HZamjh3HjV3wUUJNruGWk4HEdM",
             authDomain: "test-project-4f927.firebaseapp.com",
@@ -451,7 +443,6 @@
         const auth = firebase.auth();
         const db = firebase.database();
 
-        // UI Elements
         const regForm = document.getElementById('regForm');
         const submitBtn = document.getElementById('submitBtn');
         const pass = document.getElementById('u-pass');
@@ -462,7 +453,6 @@
         const noRefLink = document.getElementById('no-ref-link');
         const modal = document.getElementById("tos-modal");
 
-        // 🌦️ WEATHER LOGIC
         async function updateWeather() {
             const sky = document.getElementById('cebu-sky');
             const rain = document.getElementById('rain');
@@ -488,7 +478,6 @@
         }
         updateWeather();
 
-        // 🛠️ FORM INTERACTION
         refTrigger.onclick = () => { refField.style.display = 'block'; refTrigger.style.display = 'none'; };
         noRefLink.onclick = () => {
             refField.style.display = 'none';
@@ -504,7 +493,6 @@
         pass.oninput = validate;
         cpass.oninput = validate;
 
-        // 🚀 FIREBASE REGISTRATION LOGIC (mobile-based)
         regForm.onsubmit = async (e) => {
             e.preventDefault();
 
@@ -523,18 +511,14 @@
                 return;
             }
 
-            // Start Loading State
             submitBtn.disabled = true;
             submitBtn.innerText = "Sinasali ka na... ⏳";
 
             try {
-                // 🔐 Firebase phone-style signup via email shim (mobile@iponhub.local)
-                // NOTE: Firebase Auth requires email/password. We fake the email using the mobile number.
                 const fakeEmail = mobile + "@iponhub.local";
                 const userCredential = await auth.createUserWithEmailAndPassword(fakeEmail, password);
                 const user = userCredential.user;
 
-                // 2. Setup Database Node
                 const userData = {
                     full_name: fullName,
                     mobile: mobile,
@@ -549,7 +533,6 @@
                     created_at: new Date().toISOString()
                 };
 
-                // 3. Save to Realtime Database
                 await db.ref('users/' + user.uid).set(userData);
 
                 alert("Welcome sa IponHub, " + fullName + "! ⚡🦸");
