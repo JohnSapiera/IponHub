@@ -4,7 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IponHub - Join the Community</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- 🦸 FAVICON (site browser icon) -->
+    <link rel="icon" type="image/png" href="photos/avengers.png">
+
+    <!-- 🔤 PREMIUM FONT STACK: Plus Jakarta Sans (body) + Sora (display) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -43,7 +50,7 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
             background:
                 radial-gradient(ellipse at 15% 0%, rgba(126,34,206,0.12) 0%, transparent 50%),
                 radial-gradient(ellipse at 85% 8%, rgba(29,78,216,0.10) 0%, transparent 50%),
@@ -54,6 +61,7 @@
             display: flex; flex-direction: column; align-items: center;
             overflow-x: hidden;
             color: var(--text-dark);
+            -webkit-font-smoothing: antialiased;
         }
 
         /* 🌦️ WEATHER COVER — UNCHANGED */
@@ -87,7 +95,7 @@
         .v1::after { width: 70px; height: 70px; top: -30px; right: 20px; }
         @keyframes vectorMove { from { transform: translateX(-100px); } to { transform: translateX(calc(100vw + 300px)); } }
 
-        /* 📱 MINI TABLET — light frame, hero accents */
+        /* 📱 MINI TABLET */
         .mini-tablet {
             background: linear-gradient(145deg, var(--text-dark), #2A2F4A);
             width: 138px; height: 82px; border-radius: 12px; padding: 5px;
@@ -103,7 +111,7 @@
 
         .brand-wrapper { position: relative; display: inline-block; }
         .brand-name {
-            font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 25px;
+            font-family: 'Sora', 'Montserrat', sans-serif; font-weight: 800; font-size: 25px;
             letter-spacing: -1.5px; color: #2E7D32; position: relative; z-index: 1;
         }
         .brand-name .h-red { color: var(--logo-red); }
@@ -118,7 +126,7 @@
         }
         @keyframes brandShine { 0% { background-position: 200% 0; } 45% { background-position: -100% 0; } 100% { background-position: -100% 0; } }
 
-        /* 📦 FORM STYLING — light bright cosmic */
+        /* 📦 FORM STYLING */
         .register-outer-layer {
             width: 92%; max-width: 420px; margin-top: 30px; margin-bottom: 50px;
             background: linear-gradient(135deg, var(--crimson) 0%, var(--nebula-violet) 50%, var(--royal-blue) 100%);
@@ -138,29 +146,31 @@
             border: 1px solid var(--slate-border);
         }
 
-        /* 🦸 HERO HEADER — chibi slots */
+        /* 🦸 HERO HEADER — chibi IMAGE slots */
         .hero-header {
-            display: flex; justify-content: center; align-items: center; gap: 14px;
-            padding: 22px 20px 8px 20px;
+            display: flex; justify-content: center; align-items: flex-end; gap: 18px;
+            padding: 20px 20px 4px 20px;
         }
         .hero-avatar {
-            width: 58px; height: 58px; border-radius: 50%;
+            width: 78px; height: 78px; border-radius: 50%;
             background: radial-gradient(circle at 30% 30%, var(--crimson), var(--scarlet));
             border: 3px solid var(--gold);
             display: flex; justify-content: center; align-items: center;
-            font-size: 30px;
+            overflow: hidden; flex-shrink: 0;
             box-shadow: 0 0 18px rgba(251,191,36,0.55);
-            flex-shrink: 0;
         }
         .hero-avatar.right {
             background: radial-gradient(circle at 30% 30%, var(--cyan), var(--royal-blue));
             box-shadow: 0 0 18px rgba(56,189,248,0.55);
         }
+        .hero-avatar img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+        }
 
-        .form-banner { padding: 5px 20px 10px 20px; text-align: center; }
+        .form-banner { padding: 8px 20px 10px 20px; text-align: center; }
         .form-banner h2 {
-            font-family: 'Montserrat', sans-serif; font-size: 19px; font-weight: 900;
-            color: var(--text-dark); margin-bottom: 5px; letter-spacing: 0.5px;
+            font-family: 'Sora', 'Montserrat', sans-serif; font-size: 19px; font-weight: 800;
+            color: var(--text-dark); margin-bottom: 5px; letter-spacing: 0.3px;
             text-transform: uppercase;
         }
         .form-banner h2 .accent { color: var(--crimson); }
@@ -171,44 +181,25 @@
         .input-group { margin-bottom: 12px; position: relative; }
         .input-group label {
             display: flex; align-items: center; gap: 6px;
-            font-size: 10px; font-weight: 800; margin-bottom: 5px;
+            font-size: 11px; font-weight: 700; margin-bottom: 6px;
             text-transform: uppercase; color: var(--royal-blue);
-            letter-spacing: 0.6px;
+            letter-spacing: 0.7px;
         }
         .input-group label .icon { font-size: 13px; }
 
         .form-control {
-            width: 100%; padding: 12px; border: 1.5px solid var(--slate-border);
-            border-radius: 10px; background-color: #F7F9FF;
-            color: var(--text-dark); font-size: 14px; outline: none;
-            transition: 0.2s; font-family: 'Inter', sans-serif;
+            width: 100%; padding: 13px 14px; border: 1.5px solid var(--slate-border);
+            border-radius: 12px; background-color: #F7F9FF;
+            color: var(--text-dark); font-size: 14px; font-weight: 500;
+            outline: none; transition: 0.2s;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
         }
-        .form-control::placeholder { color: #9AA2BE; }
+        .form-control::placeholder { color: #9AA2BE; font-weight: 400; }
         .form-control:focus {
             border-color: var(--cyan);
             background-color: #ffffff;
             box-shadow: 0 0 0 3px rgba(56,189,248,0.18);
         }
-
-        /* Gender Select — bright cards */
-        .gender-options { display: flex; gap: 10px; }
-        .gender-option { flex: 1; position: relative; }
-        .gender-option input { position: absolute; opacity: 0; width: 0; height: 0; }
-        .gender-option label {
-            display: flex; justify-content: center; align-items: center; gap: 6px;
-            padding: 11px 8px; border-radius: 10px;
-            background: #F7F9FF; border: 1.5px solid var(--slate-border);
-            color: var(--text-slate); font-size: 12px; font-weight: 700;
-            cursor: pointer; transition: 0.2s; margin: 0;
-            text-transform: none; letter-spacing: 0;
-        }
-        .gender-option input:checked + label {
-            background: linear-gradient(135deg, var(--crimson), var(--scarlet));
-            border-color: var(--gold);
-            color: #fff;
-            box-shadow: 0 0 14px rgba(230,36,41,0.35);
-        }
-        .gender-option label .icon { font-size: 14px; }
 
         input[type="date"].form-control { color-scheme: light; }
 
@@ -216,6 +207,7 @@
             color: var(--nebula-violet); font-size: 12px; font-weight: 800;
             cursor: pointer; display: block; margin: 10px 0;
             text-decoration: underline; text-underline-offset: 3px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
         #ref-field { display: none; }
         #no-ref-link {
@@ -226,6 +218,7 @@
         .terms-group {
             display: flex; align-items: center; gap: 10px;
             font-size: 12px; margin: 15px 0; color: var(--text-slate);
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
         .terms-group input {
             width: 18px; height: 18px; accent-color: var(--crimson); cursor: pointer;
@@ -240,8 +233,8 @@
             background: linear-gradient(135deg, var(--crimson) 0%, var(--nebula-pink) 100%);
             color: #fff; border: 2px solid var(--gold);
             border-radius: 12px; font-size: 16px;
-            font-family: 'Montserrat', sans-serif; font-weight: 900;
-            cursor: pointer; transition: 0.3s; letter-spacing: 1px;
+            font-family: 'Sora', 'Montserrat', sans-serif; font-weight: 800;
+            cursor: pointer; transition: 0.3s; letter-spacing: 0.8px;
             text-transform: uppercase;
             box-shadow: 0 6px 20px rgba(230,36,41,0.35);
         }
@@ -271,7 +264,7 @@
             margin-top: 5px; display: none;
         }
 
-        /* 📜 Modal — light */
+        /* 📜 Modal */
         .modal {
             display: none; position: fixed; z-index: 9999; left: 0; top: 0;
             width: 100%; height: 100%; background-color: rgba(20,23,42,0.45);
@@ -287,7 +280,7 @@
             background: linear-gradient(135deg, var(--crimson), var(--nebula-violet));
             color: white; padding: 15px;
             display: flex; justify-content: space-between; align-items: center;
-            font-family: 'Montserrat', sans-serif; font-weight: 900;
+            font-family: 'Sora', 'Montserrat', sans-serif; font-weight: 800;
         }
         .modal-body {
             padding: 20px; max-height: 300px; overflow-y: auto;
@@ -298,7 +291,7 @@
             width: 100%; padding: 12px;
             background: linear-gradient(135deg, var(--gold), var(--amber));
             color: var(--text-dark); border: none; border-radius: 8px;
-            font-weight: 900; cursor: pointer; font-family: 'Montserrat', sans-serif;
+            font-weight: 800; cursor: pointer; font-family: 'Sora', sans-serif;
             text-transform: uppercase; letter-spacing: 0.5px;
         }
     </style>
@@ -326,10 +319,14 @@
     <div class="register-outer-layer">
         <div class="login-container">
 
-            <!-- 🦸 CHIBI MARVEL CHARACTER SLOTS -->
+            <!-- 🦸 CHIBI MARVEL CHARACTERS -->
             <div class="hero-header">
-                <div class="hero-avatar" id="chibi-left" title="Chibi Hero Slot (Left)">🦸‍♂️</div>
-                <div class="hero-avatar right" id="chibi-right" title="Chibi Hero Slot (Right)">🦸‍♀️</div>
+                <div class="hero-avatar" id="chibi-left" title="Tony Stark">
+                    <img src="photos/tony.png" alt="Tony Stark chibi">
+                </div>
+                <div class="hero-avatar right" id="chibi-right" title="Steve Rogers">
+                    <img src="photos/steverogers.png" alt="Steve Rogers chibi">
+                </div>
             </div>
 
             <div class="form-banner">
@@ -363,24 +360,6 @@
                         <input type="password" class="form-control" id="u-cpass" required
                                placeholder="Re-type password">
                         <span id="error-msg">⚠️ Passwords do not match!</span>
-                    </div>
-
-                    <div class="input-group">
-                        <label><span class="icon">⚧</span> Gender</label>
-                        <div class="gender-options">
-                            <div class="gender-option">
-                                <input type="radio" id="g-male" name="gender" value="Male" required>
-                                <label for="g-male"><span class="icon">♂️</span> Male</label>
-                            </div>
-                            <div class="gender-option">
-                                <input type="radio" id="g-female" name="gender" value="Female">
-                                <label for="g-female"><span class="icon">♀️</span> Female</label>
-                            </div>
-                            <div class="gender-option">
-                                <input type="radio" id="g-other" name="gender" value="Other">
-                                <label for="g-other"><span class="icon">🌈</span> Other</label>
-                            </div>
-                        </div>
                     </div>
 
                     <div class="input-group">
@@ -453,6 +432,7 @@
         const noRefLink = document.getElementById('no-ref-link');
         const modal = document.getElementById("tos-modal");
 
+        // 🌦️ WEATHER LOGIC (unchanged)
         async function updateWeather() {
             const sky = document.getElementById('cebu-sky');
             const rain = document.getElementById('rain');
@@ -478,6 +458,7 @@
         }
         updateWeather();
 
+        // 🛠️ UI INTERACTION
         refTrigger.onclick = () => { refField.style.display = 'block'; refTrigger.style.display = 'none'; };
         noRefLink.onclick = () => {
             refField.style.display = 'none';
@@ -493,6 +474,53 @@
         pass.oninput = validate;
         cpass.oninput = validate;
 
+        // ============================================================
+        // 🔑 UNIQUE REFERRAL CODE GENERATOR
+        // ============================================================
+        // Format: 3-char name prefix + 5-char random alphanumeric
+        // e.g. "JUA7K2M9"
+        async function generateUniqueReferralCode(fullName) {
+            const prefix = fullName.replace(/[^a-zA-Z]/g, '').substring(0, 3).toUpperCase() || 'USR';
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no I/O/0/1 to avoid confusion
+
+            for (let attempt = 0; attempt < 10; attempt++) {
+                let code = prefix;
+                for (let i = 0; i < 5; i++) {
+                    code += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+
+                // Check if code already exists in DB
+                const snapshot = await db.ref('referral_codes/' + code).once('value');
+                if (!snapshot.exists()) {
+                    return code;
+                }
+            }
+            // Fallback: longer code if collision persists
+            return prefix + Date.now().toString(36).toUpperCase().slice(-6);
+        }
+
+        // ============================================================
+        // 📱 MOBILE NUMBER EXISTENCE CHECK
+        // ============================================================
+        // Scans users/ node for matching mobile field.
+        // Returns the uid if found, or null if not.
+        async function findUserByMobile(mobile) {
+            const snapshot = await db.ref('users')
+                .orderByChild('mobile')
+                .equalTo(mobile)
+                .once('value');
+
+            if (snapshot.exists()) {
+                const data = snapshot.val();
+                const uid = Object.keys(data)[0];
+                return { uid, data: data[uid] };
+            }
+            return null;
+        }
+
+        // ============================================================
+        // 🚀 REGISTRATION FLOW
+        // ============================================================
         regForm.onsubmit = async (e) => {
             e.preventDefault();
 
@@ -500,14 +528,17 @@
             const fullName = document.getElementById('u-name').value.trim();
             const password = pass.value;
             const confirmPass = cpass.value;
-            const refCode = document.getElementById('u-ref').value || "NONE";
-            const genderEl = document.querySelector('input[name="gender"]:checked');
-            const gender = genderEl ? genderEl.value : "";
+            const refCode = document.getElementById('u-ref').value.trim() || "NONE";
             const birthday = document.getElementById('u-bday').value;
 
+            // Client-side validation
             if (password !== confirmPass) return;
             if (!/^[0-9]{11}$/.test(mobile)) {
                 alert("Mali: Mobile number dapat 11 digits (09XXXXXXXXX).");
+                return;
+            }
+            if (fullName.length < 2) {
+                alert("Mali: Ilagay ang buong pangalan.");
                 return;
             }
 
@@ -515,31 +546,73 @@
             submitBtn.innerText = "Sinasali ka na... ⏳";
 
             try {
+                // STEP 1: Check if mobile number already exists in database
+                const existingUser = await findUserByMobile(mobile);
+                if (existingUser) {
+                    alert("⚠️ May account na ang mobile number na ito. Mag-login na lang o gumamit ng ibang number.");
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = "SUMALI NA! ⚡";
+                    return;
+                }
+
+                // STEP 2: Create Firebase Auth account (mobile-based shim email)
                 const fakeEmail = mobile + "@iponhub.local";
                 const userCredential = await auth.createUserWithEmailAndPassword(fakeEmail, password);
                 const user = userCredential.user;
 
+                // STEP 3: Generate unique referral code for this user
+                const myReferralCode = await generateUniqueReferralCode(fullName);
+
+                // STEP 4: Save user data to Realtime Database
                 const userData = {
                     full_name: fullName,
                     mobile: mobile,
-                    gender: gender,
                     bday: birthday,
                     nick_name: "",
                     account_status: "Free",
                     balance: 0,
                     referral_code_used: refCode,
-                    my_referral_code: fullName.substring(0, 3).toUpperCase() + Math.floor(1000 + Math.random() * 9000),
+                    my_referral_code: myReferralCode,   // ✅ unique code assigned
                     role: "user",
                     created_at: new Date().toISOString()
                 };
 
                 await db.ref('users/' + user.uid).set(userData);
 
-                alert("Welcome sa IponHub, " + fullName + "! ⚡🦸");
+                // STEP 5: Index the referral code so others can look it up
+                await db.ref('referral_codes/' + myReferralCode).set({
+                    uid: user.uid,
+                    owner_name: fullName,
+                    created_at: new Date().toISOString()
+                });
+
+                // STEP 6: If a referral code was used, credit the referrer (optional)
+                if (refCode !== "NONE") {
+                    try {
+                        const refSnap = await db.ref('referral_codes/' + refCode).once('value');
+                        if (refSnap.exists()) {
+                            const referrerUid = refSnap.val().uid;
+                            // Increment referral count for the referrer
+                            await db.ref('users/' + referrerUid + '/referral_count')
+                                .transaction(count => (count || 0) + 1);
+                        }
+                    } catch (refErr) {
+                        console.warn("Referral credit skipped:", refErr);
+                    }
+                }
+
+                alert("Welcome sa IponHub, " + fullName + "! ⚡🦸\n\nAng iyong referral code: " + myReferralCode);
                 window.location.href = "dashboard.html";
 
             } catch (error) {
-                alert("Mali: " + error.message);
+                // Handle Firebase auth errors gracefully
+                let msg = error.message;
+                if (error.code === 'auth/email-already-in-use') {
+                    msg = "May account na ang mobile number na ito. Mag-login na lang.";
+                } else if (error.code === 'auth/weak-password') {
+                    msg = "Masyadong mahina ang password. Gumamit ng 6+ characters.";
+                }
+                alert("Mali: " + msg);
                 submitBtn.disabled = false;
                 submitBtn.innerText = "SUMALI NA! ⚡";
             }
