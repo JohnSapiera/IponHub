@@ -119,9 +119,9 @@
             justify-content: center;
             align-items: center;
             z-index: 10;
+            padding-top: 44px;
         }
 
-        /* Web-pattern outer frame (Spider-Man theme) */
         .login-outer-layer {
             width: 90%;
             max-width: 340px;
@@ -141,7 +141,6 @@
             overflow: hidden;
         }
 
-        /* Animated web glow sweep */
         .login-outer-layer::before {
             content: '';
             position: absolute;
@@ -159,7 +158,6 @@
             100% { transform: translateX(100%); }
         }
 
-        /* Inner stays pure WHITE */
         .login-container {
             background: var(--white);
             border-radius: 18px;
@@ -168,7 +166,6 @@
             z-index: 2;
         }
 
-        /* 🕷️ CHIBI SPIDER-MAN (side) */
         .spidey-chibi {
             position: absolute;
             width: 88px;
@@ -183,14 +180,11 @@
             z-index: 15;
             left: 50%;
             transform: translateX(-50%);
-            top: -44px;
+            top: 0;
         }
         .spidey-chibi img {
             width: 100%; height: 100%; object-fit: cover; display: block;
         }
-
-        /* Push the inner form down so chibi doesn't overlap the fields */
-        .spidey-stage { padding-top: 44px; }
 
         .form-content { padding: 26px 25px 20px 25px; }
 
@@ -244,14 +238,18 @@
             letter-spacing: 0.6px; text-transform: uppercase;
             box-shadow: 0 6px 18px rgba(230,36,41,0.35);
         }
-        .btn-login:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(230,36,41,0.5); }
-        .btn-login:active { transform: scale(0.98); opacity: 0.95; }
+        .btn-login:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(230,36,41,0.5); }
+        .btn-login:active:not(:disabled) { transform: scale(0.98); opacity: 0.95; }
+        .btn-login:disabled {
+            background: #C7CCE0; cursor: not-allowed;
+            border-color: #B5BBCF; box-shadow: none; color: #6B7391;
+        }
 
         .btn-login .web-icon {
             width: 20px; height: 20px; flex-shrink: 0;
             transition: transform 0.4s ease;
         }
-        .btn-login:hover .web-icon { transform: rotate(18deg) scale(1.08); }
+        .btn-login:hover:not(:disabled) .web-icon { transform: rotate(18deg) scale(1.08); }
 
         .form-footer {
             text-align: center; padding: 15px; font-size: 12px;
@@ -283,7 +281,6 @@
     <!-- 🕷️ SPIDER-MAN STAGE -->
     <div class="spidey-stage">
 
-        <!-- Chibi Spider-Man (side/top of the frame) -->
         <div class="spidey-chibi" title="Spider-Man Chibi">
             <img src="photos/spiderman.jpg" alt="Spider-Man Chibi">
         </div>
@@ -294,9 +291,12 @@
                     <h2 class="form-title"><span class="accent">🕷️</span> Welcome Back <span class="accent">🕷️</span></h2>
 
                     <form id="loginForm">
+                        <!-- 📱 MOBILE NUMBER (replaces email) -->
                         <div class="input-group">
-                            <label>Email Address</label>
-                            <input type="email" class="form-control" id="login-email" placeholder="example@gmail.com" required>
+                            <label>Mobile Number</label>
+                            <input type="tel" class="form-control" id="login-mobile"
+                                   placeholder="09XXXXXXXXX" maxlength="11"
+                                   pattern="[0-9]{11}" inputmode="numeric" required>
                         </div>
                         <div class="input-group">
                             <label>Password</label>
@@ -305,10 +305,8 @@
                         <a href="forgot_pw.html" class="forgot-link">Forgot Password?</a>
 
                         <button type="submit" class="btn-login" id="loginBtn">
-                            <!-- 🕸️ PREMIUM WEB SVG ICON -->
                             <svg class="web-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                 <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                                    <!-- Radial web strands -->
                                     <line x1="16" y1="16" x2="16" y2="3"/>
                                     <line x1="16" y1="16" x2="16" y2="29"/>
                                     <line x1="16" y1="16" x2="3" y2="16"/>
@@ -317,7 +315,6 @@
                                     <line x1="16" y1="16" x2="25.5" y2="25.5"/>
                                     <line x1="16" y1="16" x2="25.5" y2="6.5"/>
                                     <line x1="16" y1="16" x2="6.5" y2="25.5"/>
-                                    <!-- Concentric web rings (segmented arcs) -->
                                     <path d="M16 9.5 C19.5 9.5 22.5 12.5 22.5 16 C22.5 19.5 19.5 22.5 16 22.5 C12.5 22.5 9.5 19.5 9.5 16 C9.5 12.5 12.5 9.5 16 9.5 Z" fill="none"/>
                                     <path d="M16 5.5 C21.8 5.5 26.5 10.2 26.5 16 C26.5 21.8 21.8 26.5 16 26.5 C10.2 26.5 5.5 21.8 5.5 16 C5.5 10.2 10.2 5.5 16 5.5 Z" fill="none"/>
                                 </g>
@@ -347,8 +344,165 @@
         };
         firebase.initializeApp(firebaseConfig);
         const auth = firebase.auth();
+        const db = firebase.database();
 
+        // ============================================================
+        // 🍪 COOKIE HELPERS — persistent login
+        // ============================================================
+        const COOKIE_DAYS = 30; // 30 araw ang login session
+
+        function setCookie(name, value, days) {
+            const d = new Date();
+            d.setTime(d.getTime() + (days * 24 * 60 * 60 * 1000));
+            const expires = "expires=" + d.toUTCString();
+            // SameSite=Lax for safety; add "Secure" if site is HTTPS
+            document.cookie = name + "=" + encodeURIComponent(value) +
+                              "; " + expires + "; path=/; SameSite=Lax";
+        }
+
+        function getCookie(name) {
+            const nameEQ = name + "=";
+            const ca = document.cookie.split(';');
+            for (let i = 0; i < ca.length; i++) {
+                let c = ca[i].trim();
+                if (c.indexOf(nameEQ) === 0) {
+                    return decodeURIComponent(c.substring(nameEQ.length));
+                }
+            }
+            return null;
+        }
+
+        function deleteCookie(name) {
+            document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+        }
+
+        // ============================================================
+        // 🔑 AUTO-LOGIN CHECK (galing sa cookie)
+        // ============================================================
+        const savedSession = getCookie('iponhub_session');
+        if (savedSession) {
+            try {
+                const session = JSON.parse(savedSession);
+                // Kung may saved UID, i-verify sa Firebase Auth
+                if (session && session.uid) {
+                    auth.onAuthStateChanged((user) => {
+                        if (user && user.uid === session.uid) {
+                            // ✅ Valid session — redirect agad sa dashboard
+                            window.location.href = "dashboard.html";
+                        } else {
+                            // ❌ Stale cookie — linisin
+                            deleteCookie('iponhub_session');
+                        }
+                    });
+                }
+            } catch (e) {
+                deleteCookie('iponhub_session');
+            }
+        }
+
+        // ============================================================
+        // 📱 MOBILE → FAKE EMAIL SHIM (pareho sa registration)
+        // ============================================================
+        function mobileToEmail(mobile) {
+            return mobile + "@iponhub.local";
+        }
+
+        // ============================================================
+        // 🚀 LOGIN FORM HANDLER
+        // ============================================================
+        const loginForm = document.getElementById('loginForm');
+        const loginBtn = document.getElementById('loginBtn');
+        const mobileInput = document.getElementById('login-mobile');
+        const passInput = document.getElementById('login-pass');
+
+        // Auto-format: numeric lang, max 11 digits
+        mobileInput.addEventListener('input', (e) => {
+            e.target.value = e.target.value.replace(/\D/g, '').slice(0, 11);
+        });
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const mobile = mobileInput.value.trim();
+            const password = passInput.value;
+
+            // Validation
+            if (!/^[0-9]{11}$/.test(mobile)) {
+                alert("Mali: Mobile number dapat 11 digits (09XXXXXXXXX).");
+                return;
+            }
+
+            // Loading state
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<span>Logging in... ⏳</span>';
+
+            try {
+                // 1. Sign in via fake email
+                const fakeEmail = mobileToEmail(mobile);
+                const userCredential = await auth.signInWithEmailAndPassword(fakeEmail, password);
+                const user = userCredential.user;
+
+                // 2. Kunin ang user data sa Realtime Database
+                const userSnap = await db.ref('users/' + user.uid).once('value');
+                const userData = userSnap.val() || {};
+
+                // 3. I-save ang session sa COOKIE (persistent, 30 days)
+                const sessionData = {
+                    uid: user.uid,
+                    mobile: mobile,
+                    full_name: userData.full_name || "",
+                    my_referral_code: userData.my_referral_code || "",
+                    role: userData.role || "user",
+                    logged_in_at: new Date().toISOString()
+                };
+                setCookie('iponhub_session', JSON.stringify(sessionData), COOKIE_DAYS);
+
+                // 4. Optional: localStorage backup (mas mabilis basahin sa ibang pages)
+                try {
+                    localStorage.setItem('iponhub_session', JSON.stringify(sessionData));
+                } catch (lsErr) { /* ignore quota errors */ }
+
+                // 5. Redirect sa dashboard
+                alert("Welcome back, " + (userData.full_name || "Hero") + "! 🕷️⚡");
+                window.location.href = "dashboard.html";
+
+            } catch (error) {
+                // Friendly error messages
+                let msg = error.message;
+                if (error.code === 'auth/user-not-found') {
+                    msg = "Walang account sa mobile number na ito. Mag-register muna.";
+                } else if (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+                    msg = "Mali ang password. Subukan ulit.";
+                } else if (error.code === 'auth/too-many-requests') {
+                    msg = "Masyadong maraming attempt. Maghintay muna ng ilang minuto.";
+                } else if (error.code === 'auth/network-request-failed') {
+                    msg = "Walang internet connection. Check ang network.";
+                }
+                alert("Mali: " + msg);
+
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = `
+                    <svg class="web-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="16" y1="16" x2="16" y2="3"/>
+                            <line x1="16" y1="16" x2="16" y2="29"/>
+                            <line x1="16" y1="16" x2="3" y2="16"/>
+                            <line x1="16" y1="16" x2="29" y2="16"/>
+                            <line x1="16" y1="16" x2="6.5" y2="6.5"/>
+                            <line x1="16" y1="16" x2="25.5" y2="25.5"/>
+                            <line x1="16" y1="16" x2="25.5" y2="6.5"/>
+                            <line x1="16" y1="16" x2="6.5" y2="25.5"/>
+                            <path d="M16 9.5 C19.5 9.5 22.5 12.5 22.5 16 C22.5 19.5 19.5 22.5 16 22.5 C12.5 22.5 9.5 19.5 9.5 16 C9.5 12.5 12.5 9.5 16 9.5 Z" fill="none"/>
+                            <path d="M16 5.5 C21.8 5.5 26.5 10.2 26.5 16 C26.5 21.8 21.8 26.5 16 26.5 C10.2 26.5 5.5 21.8 5.5 16 C5.5 10.2 10.2 5.5 16 5.5 Z" fill="none"/>
+                        </g>
+                    </svg>
+                    <span>LOGIN</span>`;
+            }
+        });
+
+        // ============================================================
         // 🌦️ WEATHER ENGINE (UNCHANGED)
+        // ============================================================
         async function updateWeatherEngine() {
             const sky = document.getElementById('cebu-sky');
             const rain = document.getElementById('rain');
