@@ -1,46 +1,69 @@
 /* ============================================
    cover_weather.css
    IponHub — Weather Cover & Cloud Styles
+   Remastered for Argao, Cebu (real-time)
    ============================================ */
 
-/* WEATHER SYSTEM COVER */
+/* ============================================
+   WEATHER SYSTEM COVER
+   ============================================ */
 .cover-area {
     width: 100%;
     height: 140px;
     position: relative;
     z-index: 1;
     background: linear-gradient(180deg, #40C4FF 0%, #B3E5FC 100%);
-    transition: background 1.5s ease;
+    transition: background 1.5s ease, box-shadow 1.5s ease;
     overflow: hidden;
     border-bottom: 3px solid var(--white);
+    box-shadow: inset 0 -18px 30px rgba(0, 0, 0, 0.06);
 }
 
-/* LIGHTNING */
+/* Optional weather state classes — JS can toggle these
+   instead of setting inline styles if you prefer. */
+.cover-area.weather-clear   { background: linear-gradient(180deg, #29B6F6 0%, #E1F5FE 100%); }
+.cover-area.weather-clouds  { background: linear-gradient(180deg, #78909C 0%, #CFD8DC 100%); }
+.cover-area.weather-rain    { background: linear-gradient(180deg, #455A64 0%, #90A4AE 100%); }
+.cover-area.weather-thunder { background: linear-gradient(180deg, #263238 0%, #455A64 100%); }
+.cover-area.weather-sunset  { background: linear-gradient(180deg, #E64A19 0%, #FFB74D 100%); }
+.cover-area.weather-night   { background: linear-gradient(180deg, #0B0E14 0%, #1A237E 100%); }
+
+/* ============================================
+   LIGHTNING
+   ============================================ */
 .lightning-flash {
     position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    background: white;
+    background: radial-gradient(circle at 50% 40%, #ffffff 0%, rgba(255,255,255,0.85) 40%, rgba(255,255,255,0) 75%);
     opacity: 0;
     z-index: 10;
     pointer-events: none;
+    will-change: opacity;
 }
 
 @keyframes flashAnim {
     0%  { opacity: 0; }
-    10% { opacity: 0.8; }
-    15% { opacity: 0; }
-    20% { opacity: 0.7; }
-    25% { opacity: 0; }
+    8%  { opacity: 0.9; }
+    14% { opacity: 0; }
+    20% { opacity: 0.75; }
+    26% { opacity: 0; }
+    32% { opacity: 0.5; }
+    38% { opacity: 0; }
 }
 
-/* RAIN */
+/* ============================================
+   RAIN
+   ============================================ */
 .rain-layer {
     position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     z-index: 2;
     display: none;
+    overflow: hidden;
 }
 
 .rain-layer.active {
@@ -50,11 +73,21 @@
 .rain-layer::before {
     content: '';
     position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    background-image: linear-gradient(to bottom, rgba(255,255,255,0.2) 15%, transparent 15%);
+    background-image:
+        linear-gradient(to bottom, rgba(255,255,255,0.28) 15%, transparent 15%);
     background-size: 2px 25px;
     animation: rainDrop 0.15s linear infinite;
+    will-change: transform;
+}
+
+/* Heavy rain variant — add .heavy class from JS */
+.rain-layer.heavy::before {
+    background-image: linear-gradient(to bottom, rgba(255,255,255,0.4) 20%, transparent 20%);
+    background-size: 2px 18px;
+    animation-duration: 0.1s;
 }
 
 @keyframes rainDrop {
@@ -62,13 +95,19 @@
     to   { transform: translateY(25px); }
 }
 
-/* CLOUDS */
+/* ============================================
+   CLOUDS
+   ============================================ */
 .vector-cloud {
     position: absolute;
     background: var(--white);
     border-radius: 50px;
-    box-shadow: inset 0 -15px 0 var(--cloud-shadow);
+    box-shadow:
+        inset 0 -15px 0 var(--cloud-shadow),
+        0 6px 18px rgba(0, 0, 0, 0.06);
     animation: vectorMove var(--speed) linear infinite;
+    will-change: transform;
+    transition: opacity 1.5s ease, filter 1.5s ease;
 }
 
 .vector-cloud::before,
@@ -80,11 +119,36 @@
     box-shadow: inherit;
 }
 
-.v1            { width: 180px; height: 60px; top: 15%; --speed: 35s; left: -200px; }
-.v1::before    { width: 90px;  height: 90px; top: -50px; left: 30px; }
-.v1::after     { width: 70px;  height: 70px; top: -30px; right: 20px; }
+.v1         { width: 180px; height: 60px; top: 15%; --speed: 35s; left: -200px; }
+.v1::before { width: 90px;  height: 90px; top: -50px; left: 30px; }
+.v1::after  { width: 70px;  height: 70px; top: -30px; right: 20px; }
+
+/* Optional second cloud size for variety */
+.v2         { width: 140px; height: 48px; top: 30%; --speed: 48s; left: -160px; }
+.v2::before { width: 72px;  height: 72px; top: -40px; left: 22px; }
+.v2::after  { width: 56px;  height: 56px; top: -24px; right: 14px; }
 
 @keyframes vectorMove {
     from { transform: translateX(-100px); }
     to   { transform: translateX(calc(100vw + 300px)); }
+}
+
+/* Cloud mood modifiers (toggle from JS if desired) */
+.cover-area.weather-clear .vector-cloud   { opacity: 0.35; }
+.cover-area.weather-clouds .vector-cloud  { opacity: 1; }
+.cover-area.weather-rain .vector-cloud    { opacity: 0.85; filter: brightness(0.9); }
+.cover-area.weather-night .vector-cloud   { opacity: 0.5; filter: brightness(0.7); }
+
+/* ============================================
+   ACCESSIBILITY — reduce motion
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+    .vector-cloud,
+    .rain-layer::before,
+    .lightning-flash {
+        animation: none !important;
+    }
+    .cover-area {
+        transition: none;
+    }
 }
