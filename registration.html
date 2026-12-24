@@ -18,31 +18,22 @@
             --bg-bright: #F4F6FF;
             --bg-bright-2: #EEF1FC;
             --bg-card: #FFFFFF;
-
             --crimson: #E62429;
             --scarlet: #B91C1C;
-
             --royal-blue: #1D4ED8;
             --cyan: #38BDF8;
-
             --nebula-violet: #7E22CE;
             --nebula-pink: #DB2777;
-
             --amber: #F59E0B;
             --gold: #FBBF24;
-
             --text-dark: #14172A;
             --text-slate: #4B5270;
             --slate-border: #D6DBF0;
             --slate-muted: #7A82A0;
-
-            /* Neon indicators */
             --neon-red: #FF1744;
             --neon-green: #00E676;
             --neon-red-glow: rgba(255, 23, 68, 0.55);
             --neon-green-glow: rgba(0, 230, 118, 0.55);
-
-            /* kept for cover/weather + logo code */
             --logo-red: #EA4335;
             --logo-yellow: #FBBC05;
             --logo-blue: #4285F4;
@@ -69,7 +60,7 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* 🌦️ WEATHER COVER — UNCHANGED */
+        /* 🌦️ WEATHER COVER */
         .cover-area {
             width: 100%; height: 160px; position: relative; z-index: 1;
             border-top: 5px solid #fff;
@@ -77,10 +68,8 @@
             background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
             overflow: hidden; transition: all 1.5s ease;
         }
-
         .lightning-flash { position: absolute; width: 100%; height: 100%; background: white; opacity: 0; z-index: 10; pointer-events: none; }
         @keyframes flashAnim { 0% { opacity: 0; } 10% { opacity: 0.8; } 15% { opacity: 0; } 20% { opacity: 0.7; } 25% { opacity: 0; } }
-
         .rain-layer { position: absolute; width: 100%; height: 100%; z-index: 2; display: none; }
         .rain-layer.active { display: block; }
         .rain-layer::before {
@@ -89,7 +78,6 @@
             background-size: 2px 25px; animation: rainDrop 0.15s linear infinite;
         }
         @keyframes rainDrop { from { transform: translateY(-25px); } to { transform: translateY(25px); } }
-
         .vector-cloud {
             position: absolute; background: #ffffff; border-radius: 50px;
             box-shadow: inset 0 -15px 0 var(--cloud-shadow); animation: vectorMove var(--speed) linear infinite;
@@ -113,7 +101,6 @@
             display: flex; justify-content: center; align-items: center;
             border: 0.5px solid #000; overflow: hidden; position: relative;
         }
-
         .brand-wrapper { position: relative; display: inline-block; }
         .brand-name {
             font-family: 'Sora', 'Montserrat', sans-serif; font-weight: 800; font-size: 25px;
@@ -122,7 +109,6 @@
         .brand-name .h-red { color: var(--logo-red); }
         .brand-name .u-yellow { color: var(--logo-yellow); }
         .brand-name .b-blue { color: var(--logo-blue); }
-
         .shine-overlay {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2;
             mix-blend-mode: overlay;
@@ -131,7 +117,7 @@
         }
         @keyframes brandShine { 0% { background-position: 200% 0; } 45% { background-position: -100% 0; } 100% { background-position: -100% 0; } }
 
-        /* 📦 FORM STYLING */
+        /* 📦 FORM */
         .register-outer-layer {
             width: 92%; max-width: 420px; margin-top: 30px; margin-bottom: 50px;
             background: linear-gradient(135deg, var(--crimson) 0%, var(--nebula-violet) 50%, var(--royal-blue) 100%);
@@ -144,7 +130,6 @@
             0%,100% { box-shadow: 0 20px 45px rgba(20,23,42,0.18), 0 0 30px rgba(230,36,41,0.18); }
             50% { box-shadow: 0 20px 45px rgba(20,23,42,0.18), 0 0 42px rgba(126,34,206,0.28); }
         }
-
         .login-container {
             background: var(--bg-card);
             border-radius: 20px; overflow: hidden;
@@ -168,9 +153,7 @@
             background: radial-gradient(circle at 30% 30%, var(--cyan), var(--royal-blue));
             box-shadow: 0 0 18px rgba(56,189,248,0.55);
         }
-        .hero-avatar img {
-            width: 100%; height: 100%; object-fit: cover; display: block;
-        }
+        .hero-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
         .form-banner { padding: 8px 20px 10px 20px; text-align: center; }
         .form-banner h2 {
@@ -191,15 +174,13 @@
             letter-spacing: 0.7px;
         }
         .input-group label .icon { font-size: 13px; }
-
         .form-control {
             width: 100%; padding: 14px 16px; border: 1.5px solid var(--slate-border);
             border-radius: 12px; background-color: #F7F9FF;
             color: var(--text-dark); font-size: 16px; font-weight: 600;
             outline: none; transition: 0.2s;
             font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-            letter-spacing: 2px;
-            text-align: center;
+            letter-spacing: 2px; text-align: center;
         }
         .form-control::placeholder { color: #9AA2BE; font-weight: 400; letter-spacing: 1px; }
         .form-control:focus {
@@ -208,11 +189,9 @@
             box-shadow: 0 0 0 3px rgba(56,189,248,0.18);
         }
 
-        /* Step visibility */
         .step { display: none; }
         .step.active { display: block; }
 
-        /* Status indicator */
         .status-indicator {
             display: flex; align-items: center; justify-content: center; gap: 8px;
             padding: 10px 14px; border-radius: 10px;
@@ -246,7 +225,6 @@
             50% { opacity: 0.55; transform: scale(0.85); }
         }
 
-        /* Setup PIN button */
         .btn-setup-pin {
             width: 100%; padding: 15px;
             background: linear-gradient(135deg, var(--crimson) 0%, var(--nebula-pink) 100%);
@@ -260,99 +238,48 @@
             display: none;
         }
         .btn-setup-pin.visible { display: block; }
-        .btn-setup-pin:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 28px rgba(230,36,41,0.5);
-        }
+        .btn-setup-pin:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(230,36,41,0.5); }
         .btn-setup-pin:active:not(:disabled) { transform: scale(0.98); }
 
-        /* PIN display boxes */
-        .pin-display {
-            display: flex; justify-content: center; gap: 12px;
-            margin: 16px 0 6px 0;
-        }
+        .pin-display { display: flex; justify-content: center; gap: 12px; margin: 16px 0 6px 0; }
         .pin-box {
             width: 52px; height: 58px; border-radius: 12px;
             border: 1.5px solid var(--slate-border);
             background: #F7F9FF;
             display: flex; justify-content: center; align-items: center;
             font-family: 'Sora', sans-serif; font-size: 24px; font-weight: 800;
-            color: var(--text-dark);
-            transition: all 0.2s ease;
+            color: var(--text-dark); transition: all 0.2s ease;
         }
-        .pin-box.filled {
-            border-color: var(--cyan);
-            background: #ffffff;
-            box-shadow: 0 0 0 3px rgba(56,189,248,0.18);
-        }
-        .pin-box.active {
-            border-color: var(--crimson);
-            box-shadow: 0 0 0 3px rgba(230,36,41,0.18);
-        }
-        .pin-box.error {
-            border-color: var(--neon-red);
-            animation: shake 0.3s ease;
-        }
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-6px); }
-            75% { transform: translateX(6px); }
-        }
+        .pin-box.filled { border-color: var(--cyan); background: #ffffff; box-shadow: 0 0 0 3px rgba(56,189,248,0.18); }
+        .pin-box.active { border-color: var(--crimson); box-shadow: 0 0 0 3px rgba(230,36,41,0.18); }
+        .pin-box.error { border-color: var(--neon-red); animation: shake 0.3s ease; }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 
         .pin-stage-label {
-            text-align: center;
-            font-family: 'Sora', sans-serif;
-            font-size: 12px; font-weight: 800;
-            color: var(--nebula-violet);
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            margin-bottom: 4px;
+            text-align: center; font-family: 'Sora', sans-serif;
+            font-size: 12px; font-weight: 800; color: var(--nebula-violet);
+            text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px;
         }
 
-        /* Numeric keypad */
-        .keypad {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-top: 14px;
-        }
+        .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
         .key {
-            padding: 16px 0;
-            border-radius: 12px;
+            padding: 16px 0; border-radius: 12px;
             border: 1.5px solid var(--slate-border);
             background: #F7F9FF;
-            font-family: 'Sora', sans-serif;
-            font-size: 20px; font-weight: 800;
-            color: var(--text-dark);
-            cursor: pointer;
-            transition: all 0.15s ease;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
+            font-family: 'Sora', sans-serif; font-size: 20px; font-weight: 800;
+            color: var(--text-dark); cursor: pointer; transition: all 0.15s ease;
+            user-select: none; -webkit-tap-highlight-color: transparent;
         }
-        .key:hover {
-            background: #ffffff;
-            border-color: var(--cyan);
-            transform: translateY(-1px);
-        }
-        .key:active {
-            transform: scale(0.95);
-            background: #EEF1FC;
-        }
+        .key:hover { background: #ffffff; border-color: var(--cyan); transform: translateY(-1px); }
+        .key:active { transform: scale(0.95); background: #EEF1FC; }
         .key.zero { grid-column: 2 / 3; }
         .key.func {
-            font-size: 13px;
-            font-weight: 800;
-            color: var(--crimson);
-            background: rgba(230, 36, 41, 0.06);
-            border-color: rgba(230, 36, 41, 0.25);
+            font-size: 13px; font-weight: 800; color: var(--crimson);
+            background: rgba(230, 36, 41, 0.06); border-color: rgba(230, 36, 41, 0.25);
         }
-        .key.func:hover {
-            background: rgba(230, 36, 41, 0.12);
-            border-color: var(--crimson);
-        }
+        .key.func:hover { background: rgba(230, 36, 41, 0.12); border-color: var(--crimson); }
         .key.empty { visibility: hidden; pointer-events: none; }
 
-        /* Error text */
         #pin-error-msg {
             color: var(--neon-red); font-size: 11px; font-weight: 800;
             margin-top: 6px; display: none; text-align: center;
@@ -364,9 +291,7 @@
             background: #F7F9FF; border-top: 1px solid var(--slate-border);
             color: var(--text-slate);
         }
-        .form-footer a {
-            color: var(--crimson); text-decoration: none; font-weight: 800;
-        }
+        .form-footer a { color: var(--crimson); text-decoration: none; font-weight: 800; }
         .form-footer a:hover { text-decoration: underline; }
     </style>
 </head>
@@ -393,7 +318,6 @@
     <div class="register-outer-layer">
         <div class="login-container">
 
-            <!-- 🦸 CHIBI MARVEL CHARACTERS -->
             <div class="hero-header">
                 <div class="hero-avatar" id="chibi-left" title="Tony Stark">
                     <img src="photos/tony.png" alt="Tony Stark chibi">
@@ -410,9 +334,7 @@
 
             <div class="form-content">
 
-                <!-- ============================================
-                     STEP 1: MOBILE NUMBER
-                     ============================================ -->
+                <!-- STEP 1: MOBILE -->
                 <div class="step active" id="step-mobile">
                     <div class="input-group">
                         <label><span class="icon">📱</span> Mobile Number (11 digits)</label>
@@ -421,36 +343,25 @@
                                inputmode="numeric" placeholder="09XXXXXXXXX"
                                autocomplete="off">
                     </div>
-
-                    <!-- Neon red indicator -->
                     <div class="status-indicator red" id="mobile-status">
                         <span class="dot"></span>
                         <span id="mobile-status-text">Enter 11-digit mobile number</span>
                     </div>
-
-                    <!-- Setup PIN button -->
                     <button type="button" class="btn-setup-pin" id="btn-setup-pin">
                         SETUP 4-DIGIT PIN CODE
                     </button>
                 </div>
 
-                <!-- ============================================
-                     STEP 2: SETUP 4-DIGIT PIN
-                     ============================================ -->
+                <!-- STEP 2: PIN -->
                 <div class="step" id="step-pin">
-                    <div class="pin-stage-label" id="pin-stage-label">
-                        Enter 4-digit PIN
-                    </div>
-
+                    <div class="pin-stage-label" id="pin-stage-label">Enter 4-digit PIN</div>
                     <div class="pin-display" id="pin-display">
                         <div class="pin-box" id="pin-box-0"></div>
                         <div class="pin-box" id="pin-box-1"></div>
                         <div class="pin-box" id="pin-box-2"></div>
                         <div class="pin-box" id="pin-box-3"></div>
                     </div>
-
                     <span id="pin-error-msg">⚠️ PINs do not match! Try again.</span>
-
                     <div class="keypad" id="keypad">
                         <button type="button" class="key" data-digit="1">1</button>
                         <button type="button" class="key" data-digit="2">2</button>
@@ -465,7 +376,6 @@
                         <button type="button" class="key" data-digit="0">0</button>
                         <button type="button" class="key func" id="key-backspace">⌫ DEL</button>
                     </div>
-
                     <div class="status-indicator red" id="pin-status" style="margin-top: 14px;">
                         <span class="dot"></span>
                         <span id="pin-status-text">Click the button to set up 4-digit PIN</span>
@@ -480,11 +390,15 @@
         </div>
     </div>
 
+    <!-- 🔥 FIREBASE v10 COMPAT SDK (CDN) -->
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 
     <script>
+        // ============================================================
+        // ⚙️ FIREBASE CONFIG (SYNCED SA IYONG FIREBASE CONSOLE)
+        // ============================================================
         const firebaseConfig = {
             apiKey: "AIzaSyBbZ3i40HZamjh3HjV3wUUJNruGWk4HEdM",
             authDomain: "test-project-4f927.firebaseapp.com",
@@ -495,6 +409,7 @@
             appId: "1:288046018976:web:8c2be6ecf235a5d489b4c5"
         };
 
+        // Initialize Firebase
         firebase.initializeApp(firebaseConfig);
         const auth = firebase.auth();
         const db = firebase.database();
@@ -528,16 +443,13 @@
         let currentMobile = '';
         let mobileExists = false;
         let checkTimer = null;
-
-        let pinStage = 'enter';        // 'enter' | 'confirm'
+        let pinStage = 'enter';
         let firstPin = '';
         let currentPin = '';
 
         // ============================================================
         // 🔐 PIN → SECURE PASSWORD SHIM
         // ============================================================
-        // Firebase Auth requires 6+ char passwords.
-        // We pad the 4-digit PIN into a deterministic 16-char string.
         function pinToAuthPassword(pin) {
             return 'ipon_' + pin + '_hub2026';
         }
@@ -550,7 +462,7 @@
         }
 
         // ============================================================
-        // 🌦️ WEATHER LOGIC (unchanged)
+        // 🌦️ WEATHER LOGIC
         // ============================================================
         async function updateWeather() {
             const sky = document.getElementById('cebu-sky');
@@ -578,16 +490,13 @@
         updateWeather();
 
         // ============================================================
-        // 🔍 FIND USER BY MOBILE (Realtime DB)
+        // 🔍 FIND USER BY MOBILE
         // ============================================================
         async function findUserByMobile(mobile) {
-            // Check mobile_index first (fast path)
             const idxSnap = await db.ref('mobile_index/' + mobile).once('value');
             if (idxSnap.exists()) {
                 return { uid: idxSnap.val().uid, data: idxSnap.val() };
             }
-
-            // Fallback: query users/ by mobile field
             const snapshot = await db.ref('users')
                 .orderByChild('mobile')
                 .equalTo(mobile)
@@ -601,31 +510,24 @@
         }
 
         // ============================================================
-        // 📱 STEP 1: MOBILE NUMBER INPUT + LIVE SEARCH
+        // 📱 STEP 1: MOBILE INPUT + LIVE SEARCH
         // ============================================================
         mobileInput.addEventListener('input', (e) => {
-            // Strip non-digits, max 11
             e.target.value = e.target.value.replace(/\D/g, '').slice(0, 11);
-
             const val = e.target.value;
             mobileExists = false;
-
-            // Clear any pending search
             if (checkTimer) clearTimeout(checkTimer);
 
             if (val.length === 11) {
-                // Show "checking..." while we query Firebase
                 mobileStatus.classList.remove('green');
                 mobileStatus.classList.add('red');
                 mobileStatusText.textContent = 'Checking...';
 
-                // Debounce search (300ms)
                 checkTimer = setTimeout(async () => {
                     try {
                         const found = await findUserByMobile(val);
                         if (found) {
                             mobileExists = true;
-                            // ❌ Already registered
                             mobileStatus.classList.remove('green');
                             mobileStatus.classList.add('red');
                             mobileStatusText.textContent = 'This user is already registered.';
@@ -633,7 +535,6 @@
                             btnSetupPin.disabled = true;
                             alert("This user is already registered.");
                         } else {
-                            // ✅ Available
                             currentMobile = val;
                             mobileStatus.classList.remove('red');
                             mobileStatus.classList.add('green');
@@ -649,7 +550,6 @@
                     }
                 }, 300);
             } else {
-                // Not yet 11 digits
                 mobileStatus.classList.remove('green');
                 mobileStatus.classList.add('red');
                 if (val.length === 0) {
@@ -662,7 +562,6 @@
             }
         });
 
-        // Prevent non-digit keypress
         mobileInput.addEventListener('keypress', (e) => {
             if (!/[0-9]/.test(e.key) && e.key !== 'Backspace' && e.key !== 'Tab') {
                 e.preventDefault();
@@ -670,12 +569,11 @@
         });
 
         // ============================================================
-        // 🔢 STEP 2: SETUP PIN BUTTON → SHOW KEYPAD
+        // 🔢 SETUP PIN BUTTON
         // ============================================================
         btnSetupPin.addEventListener('click', () => {
             if (currentMobile.length !== 11 || mobileExists) return;
 
-            // Reset PIN state
             pinStage = 'enter';
             firstPin = '';
             currentPin = '';
@@ -691,7 +589,7 @@
         });
 
         // ============================================================
-        // 🎹 KEYPAD LOGIC
+        // 🎹 KEYPAD
         // ============================================================
         keypad.addEventListener('click', (e) => {
             const key = e.target.closest('.key');
@@ -711,17 +609,14 @@
             if (currentPin.length < 4) {
                 currentPin += digit;
                 updatePinBoxes();
-
                 if (currentPin.length === 4) {
                     setTimeout(handlePinComplete, 250);
                 }
             }
         });
 
-        // Physical keyboard support
         document.addEventListener('keydown', (e) => {
             if (!stepPin.classList.contains('active')) return;
-
             if (/^[0-9]$/.test(e.key)) {
                 if (currentPin.length < 4) {
                     currentPin += e.key;
@@ -748,7 +643,7 @@
         }
 
         // ============================================================
-        // ✅ HANDLE 4-DIGIT PIN COMPLETE
+        // ✅ HANDLE PIN COMPLETE
         // ============================================================
         async function handlePinComplete() {
             if (pinStage === 'enter') {
@@ -761,11 +656,9 @@
                 return;
             }
 
-            // pinStage === 'confirm'
             if (currentPin !== firstPin) {
                 pinErrorMsg.style.display = 'block';
                 pinBoxes.forEach(b => b.classList.add('error'));
-
                 setTimeout(() => {
                     pinStage = 'enter';
                     firstPin = '';
@@ -777,7 +670,6 @@
                 return;
             }
 
-            // ✅ Match — save to Firebase
             await saveAccountWithPin(currentMobile, firstPin);
         }
 
@@ -808,7 +700,6 @@
             });
 
             try {
-                // 1. Double-check mobile doesn't exist (race condition guard)
                 const existing = await findUserByMobile(mobile);
                 if (existing) {
                     pinStageLabel.textContent = 'Account already exists';
@@ -819,16 +710,13 @@
                     return;
                 }
 
-                // 2. Create Firebase Auth account using padded PIN password
                 const fakeEmail = mobileToEmail(mobile);
-                const authPassword = pinToAuthPassword(pin); // e.g. "ipon_1234_hub2026"
+                const authPassword = pinToAuthPassword(pin);
                 const userCredential = await auth.createUserWithEmailAndPassword(fakeEmail, authPassword);
                 const user = userCredential.user;
 
-                // 3. Generate unique referral code
                 const myReferralCode = await generateUniqueReferralCode();
 
-                // 4. Save user data under users/{uid}
                 const userData = {
                     mobile: mobile,
                     pin_set: true,
@@ -841,20 +729,17 @@
                 };
                 await db.ref('users/' + user.uid).set(userData);
 
-                // 5. Index by mobile number for fast lookup
                 await db.ref('mobile_index/' + mobile).set({
                     uid: user.uid,
                     created_at: new Date().toISOString()
                 });
 
-                // 6. Index referral code
                 await db.ref('referral_codes/' + myReferralCode).set({
                     uid: user.uid,
                     mobile: mobile,
                     created_at: new Date().toISOString()
                 });
 
-                // 7. ✅ Success
                 pinStatus.classList.remove('red');
                 pinStatus.classList.add('green');
                 pinStatusText.textContent = 'COMPLETED — Account created!';
@@ -870,7 +755,6 @@
                 if (error.code === 'auth/email-already-in-use') {
                     msg = 'This user is already registered.';
                 } else if (error.code === 'auth/weak-password') {
-                    // Should never happen now because we pad the PIN
                     msg = 'PIN setup error. Try again.';
                 } else if (error.code === 'auth/network-request-failed') {
                     msg = 'No internet connection. Check your network.';
