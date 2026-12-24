@@ -15,7 +15,6 @@
 
     <style>
         :root {
-            /* 🌌 COSMIC SUPERHERO — LIGHT BRIGHT MODE */
             --bg-bright: #F4F6FF;
             --bg-bright-2: #EEF1FC;
             --bg-card: #FFFFFF;
@@ -213,7 +212,7 @@
         .step { display: none; }
         .step.active { display: block; }
 
-        /* Status indicator (neon red / neon green) */
+        /* Status indicator */
         .status-indicator {
             display: flex; align-items: center; justify-content: center; gap: 8px;
             padding: 10px 14px; border-radius: 10px;
@@ -247,7 +246,7 @@
             50% { opacity: 0.55; transform: scale(0.85); }
         }
 
-        /* Setup PIN button (appears after 11 digits) */
+        /* Setup PIN button */
         .btn-setup-pin {
             width: 100%; padding: 15px;
             background: linear-gradient(135deg, var(--crimson) 0%, var(--nebula-pink) 100%);
@@ -339,9 +338,7 @@
             transform: scale(0.95);
             background: #EEF1FC;
         }
-        .key.zero {
-            grid-column: 2 / 3;
-        }
+        .key.zero { grid-column: 2 / 3; }
         .key.func {
             font-size: 13px;
             font-weight: 800;
@@ -353,10 +350,7 @@
             background: rgba(230, 36, 41, 0.12);
             border-color: var(--crimson);
         }
-        .key.empty {
-            visibility: hidden;
-            pointer-events: none;
-        }
+        .key.empty { visibility: hidden; pointer-events: none; }
 
         /* Error text */
         #pin-error-msg {
@@ -428,13 +422,13 @@
                                autocomplete="off">
                     </div>
 
-                    <!-- Neon red indicator (default) -->
+                    <!-- Neon red indicator -->
                     <div class="status-indicator red" id="mobile-status">
                         <span class="dot"></span>
-                        <span id="mobile-status-text">Enter 11-digit number starting with 09</span>
+                        <span id="mobile-status-text">Enter 11-digit mobile number</span>
                     </div>
 
-                    <!-- Setup PIN button (hidden until 11 digits) -->
+                    <!-- Setup PIN button -->
                     <button type="button" class="btn-setup-pin" id="btn-setup-pin">
                         SETUP 4-DIGIT PIN CODE
                     </button>
@@ -525,7 +519,6 @@
         ];
         const pinErrorMsg = document.getElementById('pin-error-msg');
         const keypad = document.getElementById('keypad');
-        const keyBackspace = document.getElementById('key-backspace');
         const pinStatus = document.getElementById('pin-status');
         const pinStatusText = document.getElementById('pin-status-text');
 
@@ -533,9 +526,28 @@
         // STATE
         // ============================================================
         let currentMobile = '';
+        let mobileExists = false;
+        let checkTimer = null;
+
         let pinStage = 'enter';        // 'enter' | 'confirm'
         let firstPin = '';
         let currentPin = '';
+
+        // ============================================================
+        // 🔐 PIN → SECURE PASSWORD SHIM
+        // ============================================================
+        // Firebase Auth requires 6+ char passwords.
+        // We pad the 4-digit PIN into a deterministic 16-char string.
+        function pinToAuthPassword(pin) {
+            return 'ipon_' + pin + '_hub2026';
+        }
+
+        // ============================================================
+        // 📱 MOBILE → FAKE EMAIL SHIM
+        // ============================================================
+        function mobileToEmail(mobile) {
+            return mobile + '@iponhub.local';
+        }
 
         // ============================================================
         // 🌦️ WEATHER LOGIC (unchanged)
@@ -566,42 +578,91 @@
         updateWeather();
 
         // ============================================================
-        // 📱 STEP 1: MOBILE NUMBER INPUT
+        // 🔍 FIND USER BY MOBILE (Realtime DB)
+        // ============================================================
+        async function findUserByMobile(mobile) {
+            // Check mobile_index first (fast path)
+            const idxSnap = await db.ref('mobile_index/' + mobile).once('value');
+            if (idxSnap.exists()) {
+                return { uid: idxSnap.val().uid, data: idxSnap.val() };
+            }
+
+            // Fallback: query users/ by mobile field
+            const snapshot = await db.ref('users')
+                .orderByChild('mobile')
+                .equalTo(mobile)
+                .once('value');
+            if (snapshot.exists()) {
+                const data = snapshot.val();
+                const uid = Object.keys(data)[0];
+                return { uid, data: data[uid] };
+            }
+            return null;
+        }
+
+        // ============================================================
+        // 📱 STEP 1: MOBILE NUMBER INPUT + LIVE SEARCH
         // ============================================================
         mobileInput.addEventListener('input', (e) => {
             // Strip non-digits, max 11
             e.target.value = e.target.value.replace(/\D/g, '').slice(0, 11);
 
             const val = e.target.value;
-            const isComplete = val.length === 11 && val.startsWith('09');
+            mobileExists = false;
 
-            if (isComplete) {
-                currentMobile = val;
-                // Neon green indicator
-                mobileStatus.classList.remove('red');
-                mobileStatus.classList.add('green');
-                mobileStatusText.textContent = 'COMPLETED — Mobile number ready';
-                // Show setup button
-                btnSetupPin.classList.add('visible');
-                btnSetupPin.disabled = false;
+            // Clear any pending search
+            if (checkTimer) clearTimeout(checkTimer);
+
+            if (val.length === 11) {
+                // Show "checking..." while we query Firebase
+                mobileStatus.classList.remove('green');
+                mobileStatus.classList.add('red');
+                mobileStatusText.textContent = 'Checking...';
+
+                // Debounce search (300ms)
+                checkTimer = setTimeout(async () => {
+                    try {
+                        const found = await findUserByMobile(val);
+                        if (found) {
+                            mobileExists = true;
+                            // ❌ Already registered
+                            mobileStatus.classList.remove('green');
+                            mobileStatus.classList.add('red');
+                            mobileStatusText.textContent = 'This user is already registered.';
+                            btnSetupPin.classList.remove('visible');
+                            btnSetupPin.disabled = true;
+                            alert("This user is already registered.");
+                        } else {
+                            // ✅ Available
+                            currentMobile = val;
+                            mobileStatus.classList.remove('red');
+                            mobileStatus.classList.add('green');
+                            mobileStatusText.textContent = 'Available — Mobile number ready';
+                            btnSetupPin.classList.add('visible');
+                            btnSetupPin.disabled = false;
+                        }
+                    } catch (err) {
+                        console.error('Mobile check error:', err);
+                        mobileStatus.classList.remove('green');
+                        mobileStatus.classList.add('red');
+                        mobileStatusText.textContent = 'Check failed. Try again.';
+                    }
+                }, 300);
             } else {
-                // Neon red indicator
+                // Not yet 11 digits
                 mobileStatus.classList.remove('green');
                 mobileStatus.classList.add('red');
                 if (val.length === 0) {
-                    mobileStatusText.textContent = 'Enter 11-digit number starting with 09';
-                } else if (val.length < 11) {
+                    mobileStatusText.textContent = 'Enter 11-digit mobile number';
+                } else {
                     mobileStatusText.textContent = `${val.length}/11 digits — kailangan pa ng ${11 - val.length}`;
-                } else if (!val.startsWith('09')) {
-                    mobileStatusText.textContent = 'Dapat magsimula sa 09';
                 }
-                // Hide setup button
                 btnSetupPin.classList.remove('visible');
                 btnSetupPin.disabled = true;
             }
         });
 
-        // Prevent non-digit paste weirdness
+        // Prevent non-digit keypress
         mobileInput.addEventListener('keypress', (e) => {
             if (!/[0-9]/.test(e.key) && e.key !== 'Backspace' && e.key !== 'Tab') {
                 e.preventDefault();
@@ -612,7 +673,7 @@
         // 🔢 STEP 2: SETUP PIN BUTTON → SHOW KEYPAD
         // ============================================================
         btnSetupPin.addEventListener('click', () => {
-            if (currentMobile.length !== 11 || !currentMobile.startsWith('09')) return;
+            if (currentMobile.length !== 11 || mobileExists) return;
 
             // Reset PIN state
             pinStage = 'enter';
@@ -625,7 +686,6 @@
             pinStatus.classList.add('red');
             pinStatusText.textContent = 'Click the button to set up 4-digit PIN';
 
-            // Switch steps
             stepMobile.classList.remove('active');
             stepPin.classList.add('active');
         });
@@ -638,7 +698,6 @@
             if (!key) return;
 
             if (key.id === 'key-backspace') {
-                // Backspace
                 if (currentPin.length > 0) {
                     currentPin = currentPin.slice(0, -1);
                     updatePinBoxes();
@@ -653,14 +712,13 @@
                 currentPin += digit;
                 updatePinBoxes();
 
-                // Auto-submit when 4 digits reached
                 if (currentPin.length === 4) {
                     setTimeout(handlePinComplete, 250);
                 }
             }
         });
 
-        // Keyboard support (physical keyboard)
+        // Physical keyboard support
         document.addEventListener('keydown', (e) => {
             if (!stepPin.classList.contains('active')) return;
 
@@ -694,7 +752,6 @@
         // ============================================================
         async function handlePinComplete() {
             if (pinStage === 'enter') {
-                // Save first PIN, move to confirm stage
                 firstPin = currentPin;
                 currentPin = '';
                 pinStage = 'confirm';
@@ -706,11 +763,9 @@
 
             // pinStage === 'confirm'
             if (currentPin !== firstPin) {
-                // ❌ Mismatch
                 pinErrorMsg.style.display = 'block';
                 pinBoxes.forEach(b => b.classList.add('error'));
 
-                // Reset after short delay
                 setTimeout(() => {
                     pinStage = 'enter';
                     firstPin = '';
@@ -722,7 +777,7 @@
                 return;
             }
 
-            // ✅ PIN matches — save to Firebase
+            // ✅ Match — save to Firebase
             await saveAccountWithPin(currentMobile, firstPin);
         }
 
@@ -743,22 +798,6 @@
         }
 
         // ============================================================
-        // 📱 FIND USER BY MOBILE
-        // ============================================================
-        async function findUserByMobile(mobile) {
-            const snapshot = await db.ref('users')
-                .orderByChild('mobile')
-                .equalTo(mobile)
-                .once('value');
-            if (snapshot.exists()) {
-                const data = snapshot.val();
-                const uid = Object.keys(data)[0];
-                return { uid, data: data[uid] };
-            }
-            return null;
-        }
-
-        // ============================================================
         // 💾 SAVE ACCOUNT + PIN TO FIREBASE
         // ============================================================
         async function saveAccountWithPin(mobile, pin) {
@@ -769,30 +808,27 @@
             });
 
             try {
-                // 1. Check if mobile already registered
+                // 1. Double-check mobile doesn't exist (race condition guard)
                 const existing = await findUserByMobile(mobile);
                 if (existing) {
                     pinStageLabel.textContent = 'Account already exists';
-                    pinErrorMsg.textContent = '⚠️ May account na ang mobile number na ito.';
+                    pinErrorMsg.textContent = '⚠️ This user is already registered.';
                     pinErrorMsg.style.display = 'block';
-                    pinStatus.classList.remove('red');
-                    pinStatus.classList.add('green');
-                    pinStatusText.textContent = 'COMPLETED — Redirecting to login...';
-                    setTimeout(() => {
-                        window.location.href = 'index.html';
-                    }, 1800);
+                    alert("This user is already registered.");
+                    setTimeout(() => window.location.href = 'index.html', 1500);
                     return;
                 }
 
-                // 2. Create Firebase Auth account (mobile shim email + PIN as password)
-                const fakeEmail = mobile + '@iponhub.local';
-                const userCredential = await auth.createUserWithEmailAndPassword(fakeEmail, pin);
+                // 2. Create Firebase Auth account using padded PIN password
+                const fakeEmail = mobileToEmail(mobile);
+                const authPassword = pinToAuthPassword(pin); // e.g. "ipon_1234_hub2026"
+                const userCredential = await auth.createUserWithEmailAndPassword(fakeEmail, authPassword);
                 const user = userCredential.user;
 
                 // 3. Generate unique referral code
                 const myReferralCode = await generateUniqueReferralCode();
 
-                // 4. Save user data under users/{uid}, keyed by mobile
+                // 4. Save user data under users/{uid}
                 const userData = {
                     mobile: mobile,
                     pin_set: true,
@@ -803,10 +839,9 @@
                     role: 'user',
                     created_at: new Date().toISOString()
                 };
-
                 await db.ref('users/' + user.uid).set(userData);
 
-                // 5. Also index by mobile number (para madaling hanapin sa login/recovery)
+                // 5. Index by mobile number for fast lookup
                 await db.ref('mobile_index/' + mobile).set({
                     uid: user.uid,
                     created_at: new Date().toISOString()
@@ -819,7 +854,7 @@
                     created_at: new Date().toISOString()
                 });
 
-                // 7. ✅ Success — neon green indicator
+                // 7. ✅ Success
                 pinStatus.classList.remove('red');
                 pinStatus.classList.add('green');
                 pinStatusText.textContent = 'COMPLETED — Account created!';
@@ -833,14 +868,17 @@
                 console.error(error);
                 let msg = error.message;
                 if (error.code === 'auth/email-already-in-use') {
-                    msg = 'May account na ang mobile number na ito.';
+                    msg = 'This user is already registered.';
                 } else if (error.code === 'auth/weak-password') {
-                    msg = 'Masyadong mahina ang PIN. Subukan ulit.';
+                    // Should never happen now because we pad the PIN
+                    msg = 'PIN setup error. Try again.';
+                } else if (error.code === 'auth/network-request-failed') {
+                    msg = 'No internet connection. Check your network.';
                 }
                 pinErrorMsg.textContent = '⚠️ ' + msg;
                 pinErrorMsg.style.display = 'block';
+                alert(msg);
 
-                // Reset PIN entry
                 setTimeout(() => {
                     pinStage = 'enter';
                     firstPin = '';
