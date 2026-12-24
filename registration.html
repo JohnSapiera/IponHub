@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IponHub - Join the Community</title>
 
-    <!-- 🦸 FAVICON (site browser icon) -->
+    <!-- 🦸 FAVICON -->
     <link rel="icon" type="image/png" href="photos/avengers.png">
 
-    <!-- 🔤 PREMIUM FONT STACK: Plus Jakarta Sans (body) + Sora (display) -->
+    <!-- 🔤 PREMIUM FONT STACK -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -37,7 +37,13 @@
             --slate-border: #D6DBF0;
             --slate-muted: #7A82A0;
 
-            /* kept for cover/weather + logo code (UNCHANGED) */
+            /* Neon indicators */
+            --neon-red: #FF1744;
+            --neon-green: #00E676;
+            --neon-red-glow: rgba(255, 23, 68, 0.55);
+            --neon-green-glow: rgba(0, 230, 118, 0.55);
+
+            /* kept for cover/weather + logo code */
             --logo-red: #EA4335;
             --logo-yellow: #FBBC05;
             --logo-blue: #4285F4;
@@ -67,8 +73,8 @@
         /* 🌦️ WEATHER COVER — UNCHANGED */
         .cover-area {
             width: 100%; height: 160px; position: relative; z-index: 1;
-            border-top: 5px solid var(--white, #fff);
-            border-bottom: 5px solid var(--white, #fff);
+            border-top: 5px solid #fff;
+            border-bottom: 5px solid #fff;
             background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
             overflow: hidden; transition: all 1.5s ease;
         }
@@ -146,7 +152,7 @@
             border: 1px solid var(--slate-border);
         }
 
-        /* 🦸 HERO HEADER — chibi IMAGE slots */
+        /* 🦸 HERO HEADER */
         .hero-header {
             display: flex; justify-content: center; align-items: flex-end; gap: 18px;
             padding: 20px 20px 4px 20px;
@@ -178,7 +184,7 @@
 
         .form-content { padding: 10px 25px 25px 25px; }
 
-        .input-group { margin-bottom: 12px; position: relative; }
+        .input-group { margin-bottom: 14px; position: relative; }
         .input-group label {
             display: flex; align-items: center; gap: 6px;
             font-size: 11px; font-weight: 700; margin-bottom: 6px;
@@ -188,66 +194,176 @@
         .input-group label .icon { font-size: 13px; }
 
         .form-control {
-            width: 100%; padding: 13px 14px; border: 1.5px solid var(--slate-border);
+            width: 100%; padding: 14px 16px; border: 1.5px solid var(--slate-border);
             border-radius: 12px; background-color: #F7F9FF;
-            color: var(--text-dark); font-size: 14px; font-weight: 500;
+            color: var(--text-dark); font-size: 16px; font-weight: 600;
             outline: none; transition: 0.2s;
             font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            letter-spacing: 2px;
+            text-align: center;
         }
-        .form-control::placeholder { color: #9AA2BE; font-weight: 400; }
+        .form-control::placeholder { color: #9AA2BE; font-weight: 400; letter-spacing: 1px; }
         .form-control:focus {
             border-color: var(--cyan);
             background-color: #ffffff;
             box-shadow: 0 0 0 3px rgba(56,189,248,0.18);
         }
 
-        input[type="date"].form-control { color-scheme: light; }
+        /* Step visibility */
+        .step { display: none; }
+        .step.active { display: block; }
 
-        #ref-trigger {
-            color: var(--nebula-violet); font-size: 12px; font-weight: 800;
-            cursor: pointer; display: block; margin: 10px 0;
-            text-decoration: underline; text-underline-offset: 3px;
+        /* Status indicator (neon red / neon green) */
+        .status-indicator {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 10px 14px; border-radius: 10px;
+            font-size: 11px; font-weight: 800; letter-spacing: 0.6px;
+            text-transform: uppercase; margin-top: 10px;
+            transition: all 0.3s ease;
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
-        #ref-field { display: none; }
-        #no-ref-link {
-            display: block; font-size: 11px; color: var(--crimson);
-            cursor: pointer; text-align: right; margin-top: 4px; font-weight: 700;
+        .status-indicator.red {
+            background: rgba(255, 23, 68, 0.08);
+            color: var(--neon-red);
+            border: 1.5px solid rgba(255, 23, 68, 0.35);
+            text-shadow: 0 0 8px var(--neon-red-glow);
+            box-shadow: 0 0 14px rgba(255, 23, 68, 0.18);
+        }
+        .status-indicator.green {
+            background: rgba(0, 230, 118, 0.10);
+            color: #00B85C;
+            border: 1.5px solid rgba(0, 230, 118, 0.45);
+            text-shadow: 0 0 8px var(--neon-green-glow);
+            box-shadow: 0 0 14px rgba(0, 230, 118, 0.22);
+        }
+        .status-indicator .dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: currentColor;
+            box-shadow: 0 0 8px currentColor;
+            animation: neonPulse 1.2s ease-in-out infinite;
+        }
+        @keyframes neonPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.55; transform: scale(0.85); }
         }
 
-        .terms-group {
-            display: flex; align-items: center; gap: 10px;
-            font-size: 12px; margin: 15px 0; color: var(--text-slate);
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-        .terms-group input {
-            width: 18px; height: 18px; accent-color: var(--crimson); cursor: pointer;
-        }
-        #u-terms-link {
-            color: var(--royal-blue); font-weight: 800;
-            text-decoration: underline; cursor: pointer;
-        }
-
-        .btn-register {
-            width: 100%; padding: 16px;
+        /* Setup PIN button (appears after 11 digits) */
+        .btn-setup-pin {
+            width: 100%; padding: 15px;
             background: linear-gradient(135deg, var(--crimson) 0%, var(--nebula-pink) 100%);
             color: #fff; border: 2px solid var(--gold);
-            border-radius: 12px; font-size: 16px;
+            border-radius: 12px; font-size: 15px;
             font-family: 'Sora', 'Montserrat', sans-serif; font-weight: 800;
             cursor: pointer; transition: 0.3s; letter-spacing: 0.8px;
             text-transform: uppercase;
             box-shadow: 0 6px 20px rgba(230,36,41,0.35);
+            margin-top: 6px;
+            display: none;
         }
-        .btn-register:hover:not(:disabled) {
+        .btn-setup-pin.visible { display: block; }
+        .btn-setup-pin:hover:not(:disabled) {
             transform: translateY(-2px);
             box-shadow: 0 10px 28px rgba(230,36,41,0.5);
         }
-        .btn-register:disabled {
-            background: #C7CCE0; cursor: not-allowed; opacity: 0.7;
-            border-color: #B5BBCF; box-shadow: none;
-            color: #6B7391;
+        .btn-setup-pin:active:not(:disabled) { transform: scale(0.98); }
+
+        /* PIN display boxes */
+        .pin-display {
+            display: flex; justify-content: center; gap: 12px;
+            margin: 16px 0 6px 0;
         }
-        .btn-register:active:not(:disabled) { transform: scale(0.98); }
+        .pin-box {
+            width: 52px; height: 58px; border-radius: 12px;
+            border: 1.5px solid var(--slate-border);
+            background: #F7F9FF;
+            display: flex; justify-content: center; align-items: center;
+            font-family: 'Sora', sans-serif; font-size: 24px; font-weight: 800;
+            color: var(--text-dark);
+            transition: all 0.2s ease;
+        }
+        .pin-box.filled {
+            border-color: var(--cyan);
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(56,189,248,0.18);
+        }
+        .pin-box.active {
+            border-color: var(--crimson);
+            box-shadow: 0 0 0 3px rgba(230,36,41,0.18);
+        }
+        .pin-box.error {
+            border-color: var(--neon-red);
+            animation: shake 0.3s ease;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        .pin-stage-label {
+            text-align: center;
+            font-family: 'Sora', sans-serif;
+            font-size: 12px; font-weight: 800;
+            color: var(--nebula-violet);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 4px;
+        }
+
+        /* Numeric keypad */
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .key {
+            padding: 16px 0;
+            border-radius: 12px;
+            border: 1.5px solid var(--slate-border);
+            background: #F7F9FF;
+            font-family: 'Sora', sans-serif;
+            font-size: 20px; font-weight: 800;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .key:hover {
+            background: #ffffff;
+            border-color: var(--cyan);
+            transform: translateY(-1px);
+        }
+        .key:active {
+            transform: scale(0.95);
+            background: #EEF1FC;
+        }
+        .key.zero {
+            grid-column: 2 / 3;
+        }
+        .key.func {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--crimson);
+            background: rgba(230, 36, 41, 0.06);
+            border-color: rgba(230, 36, 41, 0.25);
+        }
+        .key.func:hover {
+            background: rgba(230, 36, 41, 0.12);
+            border-color: var(--crimson);
+        }
+        .key.empty {
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Error text */
+        #pin-error-msg {
+            color: var(--neon-red); font-size: 11px; font-weight: 800;
+            margin-top: 6px; display: none; text-align: center;
+            text-shadow: 0 0 6px var(--neon-red-glow);
+        }
 
         .form-footer {
             text-align: center; padding: 20px; font-size: 13px;
@@ -258,42 +374,6 @@
             color: var(--crimson); text-decoration: none; font-weight: 800;
         }
         .form-footer a:hover { text-decoration: underline; }
-
-        #error-msg {
-            color: var(--error-red); font-size: 10px; font-weight: 800;
-            margin-top: 5px; display: none;
-        }
-
-        /* 📜 Modal */
-        .modal {
-            display: none; position: fixed; z-index: 9999; left: 0; top: 0;
-            width: 100%; height: 100%; background-color: rgba(20,23,42,0.45);
-            backdrop-filter: blur(4px);
-        }
-        .modal-content {
-            background-color: #ffffff; margin: 15% auto; width: 90%; max-width: 380px;
-            border-radius: 16px; overflow: hidden;
-            border: 2px solid var(--slate-border);
-            box-shadow: 0 0 40px rgba(126,34,206,0.25);
-        }
-        .modal-header {
-            background: linear-gradient(135deg, var(--crimson), var(--nebula-violet));
-            color: white; padding: 15px;
-            display: flex; justify-content: space-between; align-items: center;
-            font-family: 'Sora', 'Montserrat', sans-serif; font-weight: 800;
-        }
-        .modal-body {
-            padding: 20px; max-height: 300px; overflow-y: auto;
-            font-size: 13px; line-height: 1.6; color: var(--text-slate);
-        }
-        .modal-body strong { color: var(--crimson); }
-        .btn-close-modal {
-            width: 100%; padding: 12px;
-            background: linear-gradient(135deg, var(--gold), var(--amber));
-            color: var(--text-dark); border: none; border-radius: 8px;
-            font-weight: 800; cursor: pointer; font-family: 'Sora', sans-serif;
-            text-transform: uppercase; letter-spacing: 0.5px;
-        }
     </style>
 </head>
 <body>
@@ -331,74 +411,77 @@
 
             <div class="form-banner">
                 <h2><span class="accent">⚡</span> Join the Community <span class="accent">⚡</span></h2>
-                <p>Register your account to start managing your wealth like a hero.</p>
+                <p>Enter your mobile number and set up your 4-digit PIN.</p>
             </div>
 
             <div class="form-content">
-                <form id="regForm">
 
+                <!-- ============================================
+                     STEP 1: MOBILE NUMBER
+                     ============================================ -->
+                <div class="step active" id="step-mobile">
                     <div class="input-group">
-                        <label><span class="icon">📱</span> Mobile Number</label>
-                        <input type="tel" class="form-control" id="u-mobile" required
-                               pattern="[0-9]{11}" maxlength="11" placeholder="09XXXXXXXXX">
+                        <label><span class="icon">📱</span> Mobile Number (11 digits)</label>
+                        <input type="tel" class="form-control" id="u-mobile"
+                               pattern="[0-9]{11}" maxlength="11"
+                               inputmode="numeric" placeholder="09XXXXXXXXX"
+                               autocomplete="off">
                     </div>
 
-                    <div class="input-group">
-                        <label><span class="icon">🧑</span> Full Name</label>
-                        <input type="text" class="form-control" id="u-name" required
-                               placeholder="Juan Dela Cruz">
+                    <!-- Neon red indicator (default) -->
+                    <div class="status-indicator red" id="mobile-status">
+                        <span class="dot"></span>
+                        <span id="mobile-status-text">Enter 11-digit number starting with 09</span>
                     </div>
 
-                    <div class="input-group">
-                        <label><span class="icon">🔒</span> Password</label>
-                        <input type="password" class="form-control" id="u-pass" required
-                               minlength="6" placeholder="At least 6 characters">
+                    <!-- Setup PIN button (hidden until 11 digits) -->
+                    <button type="button" class="btn-setup-pin" id="btn-setup-pin">
+                        SETUP 4-DIGIT PIN CODE
+                    </button>
+                </div>
+
+                <!-- ============================================
+                     STEP 2: SETUP 4-DIGIT PIN
+                     ============================================ -->
+                <div class="step" id="step-pin">
+                    <div class="pin-stage-label" id="pin-stage-label">
+                        Enter 4-digit PIN
                     </div>
 
-                    <div class="input-group">
-                        <label><span class="icon">🔐</span> Confirm Password</label>
-                        <input type="password" class="form-control" id="u-cpass" required
-                               placeholder="Re-type password">
-                        <span id="error-msg">⚠️ Passwords do not match!</span>
+                    <div class="pin-display" id="pin-display">
+                        <div class="pin-box" id="pin-box-0"></div>
+                        <div class="pin-box" id="pin-box-1"></div>
+                        <div class="pin-box" id="pin-box-2"></div>
+                        <div class="pin-box" id="pin-box-3"></div>
                     </div>
 
-                    <div class="input-group">
-                        <label><span class="icon">🎂</span> Birthday</label>
-                        <input type="date" class="form-control" id="u-bday" required>
+                    <span id="pin-error-msg">⚠️ PINs do not match! Try again.</span>
+
+                    <div class="keypad" id="keypad">
+                        <button type="button" class="key" data-digit="1">1</button>
+                        <button type="button" class="key" data-digit="2">2</button>
+                        <button type="button" class="key" data-digit="3">3</button>
+                        <button type="button" class="key" data-digit="4">4</button>
+                        <button type="button" class="key" data-digit="5">5</button>
+                        <button type="button" class="key" data-digit="6">6</button>
+                        <button type="button" class="key" data-digit="7">7</button>
+                        <button type="button" class="key" data-digit="8">8</button>
+                        <button type="button" class="key" data-digit="9">9</button>
+                        <button type="button" class="key empty" tabindex="-1"></button>
+                        <button type="button" class="key" data-digit="0">0</button>
+                        <button type="button" class="key func" id="key-backspace">⌫ DEL</button>
                     </div>
 
-                    <span id="ref-trigger">+ May Referral Code?</span>
-                    <div class="input-group" id="ref-field">
-                        <label><span class="icon">🎁</span> Referral Code</label>
-                        <input type="text" class="form-control" id="u-ref" placeholder="Enter code">
-                        <span id="no-ref-link">Huwag na mag-code</span>
+                    <div class="status-indicator red" id="pin-status" style="margin-top: 14px;">
+                        <span class="dot"></span>
+                        <span id="pin-status-text">Click the button to set up 4-digit PIN</span>
                     </div>
+                </div>
 
-                    <div class="terms-group">
-                        <input type="checkbox" id="u-terms" required>
-                        <label for="u-terms">I agree to the <span id="u-terms-link">Terms of Service</span></label>
-                    </div>
-
-                    <button type="submit" class="btn-register" id="submitBtn">SUMALI NA! ⚡</button>
-                </form>
             </div>
 
             <div class="form-footer">
                 May account ka na? <a href="index.html">Mag-login dito</a>
-            </div>
-        </div>
-    </div>
-
-    <div id="tos-modal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header"><h3>⚖️ Terms of Service</h3></div>
-            <div class="modal-body">
-                <p>1. <strong>One Account:</strong> Isang account lang bawat tao.</p>
-                <p>2. <strong>Savings:</strong> Ang benefits ay makukuha pagkatapos ng cycle.</p>
-                <p>3. <strong>Privacy:</strong> Secured ang data mo sa IponHub.</p>
-            </div>
-            <div style="padding:15px">
-                <button type="button" class="btn-close-modal" id="agree-btn">NAINTINDIHAN KO</button>
             </div>
         </div>
     </div>
@@ -422,17 +505,41 @@
         const auth = firebase.auth();
         const db = firebase.database();
 
-        const regForm = document.getElementById('regForm');
-        const submitBtn = document.getElementById('submitBtn');
-        const pass = document.getElementById('u-pass');
-        const cpass = document.getElementById('u-cpass');
-        const errorMsg = document.getElementById('error-msg');
-        const refTrigger = document.getElementById('ref-trigger');
-        const refField = document.getElementById('ref-field');
-        const noRefLink = document.getElementById('no-ref-link');
-        const modal = document.getElementById("tos-modal");
+        // ============================================================
+        // UI ELEMENTS
+        // ============================================================
+        const mobileInput = document.getElementById('u-mobile');
+        const mobileStatus = document.getElementById('mobile-status');
+        const mobileStatusText = document.getElementById('mobile-status-text');
+        const btnSetupPin = document.getElementById('btn-setup-pin');
 
+        const stepMobile = document.getElementById('step-mobile');
+        const stepPin = document.getElementById('step-pin');
+
+        const pinStageLabel = document.getElementById('pin-stage-label');
+        const pinBoxes = [
+            document.getElementById('pin-box-0'),
+            document.getElementById('pin-box-1'),
+            document.getElementById('pin-box-2'),
+            document.getElementById('pin-box-3')
+        ];
+        const pinErrorMsg = document.getElementById('pin-error-msg');
+        const keypad = document.getElementById('keypad');
+        const keyBackspace = document.getElementById('key-backspace');
+        const pinStatus = document.getElementById('pin-status');
+        const pinStatusText = document.getElementById('pin-status-text');
+
+        // ============================================================
+        // STATE
+        // ============================================================
+        let currentMobile = '';
+        let pinStage = 'enter';        // 'enter' | 'confirm'
+        let firstPin = '';
+        let currentPin = '';
+
+        // ============================================================
         // 🌦️ WEATHER LOGIC (unchanged)
+        // ============================================================
         async function updateWeather() {
             const sky = document.getElementById('cebu-sky');
             const rain = document.getElementById('rain');
@@ -441,7 +548,7 @@
             if (hour >= 18 || hour < 5) sky.style.background = "linear-gradient(180deg, #0B0E14 0%, #1A237E 100%)";
             else if (hour >= 16 && hour < 18) sky.style.background = "linear-gradient(180deg, #E64A19 0%, #FFB74D 100%)";
             try {
-                const resp = await fetch('https://api.openweathermap.org/data/2.5/weather?q=Cebu&appid=da0650965e6d628f844b24131df33246');
+                const resp = await fetch('https://api.openweathermap.org/data/2.5/weather?q=Argao,Cebu,PH&appid=da0650965e6d628f844b24131df33246');
                 const data = await resp.json();
                 if (data.weather[0].main.includes('Rain') || data.weather[0].main.includes('Thunder')) {
                     rain.classList.add('active');
@@ -458,58 +565,191 @@
         }
         updateWeather();
 
-        // 🛠️ UI INTERACTION
-        refTrigger.onclick = () => { refField.style.display = 'block'; refTrigger.style.display = 'none'; };
-        noRefLink.onclick = () => {
-            refField.style.display = 'none';
-            refTrigger.style.display = 'block';
-            document.getElementById('u-ref').value = "";
-        };
-        document.getElementById("u-terms-link").onclick = () => modal.style.display = "block";
-        document.getElementById("agree-btn").onclick = () => modal.style.display = "none";
+        // ============================================================
+        // 📱 STEP 1: MOBILE NUMBER INPUT
+        // ============================================================
+        mobileInput.addEventListener('input', (e) => {
+            // Strip non-digits, max 11
+            e.target.value = e.target.value.replace(/\D/g, '').slice(0, 11);
 
-        function validate() {
-            errorMsg.style.display = (cpass.value.length > 0 && pass.value !== cpass.value) ? 'block' : 'none';
+            const val = e.target.value;
+            const isComplete = val.length === 11 && val.startsWith('09');
+
+            if (isComplete) {
+                currentMobile = val;
+                // Neon green indicator
+                mobileStatus.classList.remove('red');
+                mobileStatus.classList.add('green');
+                mobileStatusText.textContent = 'COMPLETED — Mobile number ready';
+                // Show setup button
+                btnSetupPin.classList.add('visible');
+                btnSetupPin.disabled = false;
+            } else {
+                // Neon red indicator
+                mobileStatus.classList.remove('green');
+                mobileStatus.classList.add('red');
+                if (val.length === 0) {
+                    mobileStatusText.textContent = 'Enter 11-digit number starting with 09';
+                } else if (val.length < 11) {
+                    mobileStatusText.textContent = `${val.length}/11 digits — kailangan pa ng ${11 - val.length}`;
+                } else if (!val.startsWith('09')) {
+                    mobileStatusText.textContent = 'Dapat magsimula sa 09';
+                }
+                // Hide setup button
+                btnSetupPin.classList.remove('visible');
+                btnSetupPin.disabled = true;
+            }
+        });
+
+        // Prevent non-digit paste weirdness
+        mobileInput.addEventListener('keypress', (e) => {
+            if (!/[0-9]/.test(e.key) && e.key !== 'Backspace' && e.key !== 'Tab') {
+                e.preventDefault();
+            }
+        });
+
+        // ============================================================
+        // 🔢 STEP 2: SETUP PIN BUTTON → SHOW KEYPAD
+        // ============================================================
+        btnSetupPin.addEventListener('click', () => {
+            if (currentMobile.length !== 11 || !currentMobile.startsWith('09')) return;
+
+            // Reset PIN state
+            pinStage = 'enter';
+            firstPin = '';
+            currentPin = '';
+            updatePinBoxes();
+            pinErrorMsg.style.display = 'none';
+            pinStageLabel.textContent = 'Enter 4-digit PIN';
+            pinStatus.classList.remove('green');
+            pinStatus.classList.add('red');
+            pinStatusText.textContent = 'Click the button to set up 4-digit PIN';
+
+            // Switch steps
+            stepMobile.classList.remove('active');
+            stepPin.classList.add('active');
+        });
+
+        // ============================================================
+        // 🎹 KEYPAD LOGIC
+        // ============================================================
+        keypad.addEventListener('click', (e) => {
+            const key = e.target.closest('.key');
+            if (!key) return;
+
+            if (key.id === 'key-backspace') {
+                // Backspace
+                if (currentPin.length > 0) {
+                    currentPin = currentPin.slice(0, -1);
+                    updatePinBoxes();
+                }
+                return;
+            }
+
+            const digit = key.getAttribute('data-digit');
+            if (digit === null) return;
+
+            if (currentPin.length < 4) {
+                currentPin += digit;
+                updatePinBoxes();
+
+                // Auto-submit when 4 digits reached
+                if (currentPin.length === 4) {
+                    setTimeout(handlePinComplete, 250);
+                }
+            }
+        });
+
+        // Keyboard support (physical keyboard)
+        document.addEventListener('keydown', (e) => {
+            if (!stepPin.classList.contains('active')) return;
+
+            if (/^[0-9]$/.test(e.key)) {
+                if (currentPin.length < 4) {
+                    currentPin += e.key;
+                    updatePinBoxes();
+                    if (currentPin.length === 4) {
+                        setTimeout(handlePinComplete, 250);
+                    }
+                }
+            } else if (e.key === 'Backspace') {
+                if (currentPin.length > 0) {
+                    currentPin = currentPin.slice(0, -1);
+                    updatePinBoxes();
+                }
+            }
+        });
+
+        function updatePinBoxes() {
+            pinBoxes.forEach((box, i) => {
+                box.textContent = currentPin[i] || '';
+                box.classList.toggle('filled', i < currentPin.length);
+                box.classList.toggle('active', i === currentPin.length);
+                box.classList.remove('error');
+            });
         }
-        pass.oninput = validate;
-        cpass.oninput = validate;
 
         // ============================================================
-        // 🔑 UNIQUE REFERRAL CODE GENERATOR
+        // ✅ HANDLE 4-DIGIT PIN COMPLETE
         // ============================================================
-        // Format: 3-char name prefix + 5-char random alphanumeric
-        // e.g. "JUA7K2M9"
-        async function generateUniqueReferralCode(fullName) {
-            const prefix = fullName.replace(/[^a-zA-Z]/g, '').substring(0, 3).toUpperCase() || 'USR';
-            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no I/O/0/1 to avoid confusion
+        async function handlePinComplete() {
+            if (pinStage === 'enter') {
+                // Save first PIN, move to confirm stage
+                firstPin = currentPin;
+                currentPin = '';
+                pinStage = 'confirm';
+                pinStageLabel.textContent = 'Confirm 4-digit PIN';
+                updatePinBoxes();
+                pinErrorMsg.style.display = 'none';
+                return;
+            }
 
+            // pinStage === 'confirm'
+            if (currentPin !== firstPin) {
+                // ❌ Mismatch
+                pinErrorMsg.style.display = 'block';
+                pinBoxes.forEach(b => b.classList.add('error'));
+
+                // Reset after short delay
+                setTimeout(() => {
+                    pinStage = 'enter';
+                    firstPin = '';
+                    currentPin = '';
+                    updatePinBoxes();
+                    pinErrorMsg.style.display = 'none';
+                    pinStageLabel.textContent = 'Enter 4-digit PIN';
+                }, 900);
+                return;
+            }
+
+            // ✅ PIN matches — save to Firebase
+            await saveAccountWithPin(currentMobile, firstPin);
+        }
+
+        // ============================================================
+        // 🔑 GENERATE UNIQUE REFERRAL CODE
+        // ============================================================
+        async function generateUniqueReferralCode() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
             for (let attempt = 0; attempt < 10; attempt++) {
-                let code = prefix;
+                let code = 'IPN';
                 for (let i = 0; i < 5; i++) {
                     code += chars.charAt(Math.floor(Math.random() * chars.length));
                 }
-
-                // Check if code already exists in DB
-                const snapshot = await db.ref('referral_codes/' + code).once('value');
-                if (!snapshot.exists()) {
-                    return code;
-                }
+                const snap = await db.ref('referral_codes/' + code).once('value');
+                if (!snap.exists()) return code;
             }
-            // Fallback: longer code if collision persists
-            return prefix + Date.now().toString(36).toUpperCase().slice(-6);
+            return 'IPN' + Date.now().toString(36).toUpperCase().slice(-6);
         }
 
         // ============================================================
-        // 📱 MOBILE NUMBER EXISTENCE CHECK
+        // 📱 FIND USER BY MOBILE
         // ============================================================
-        // Scans users/ node for matching mobile field.
-        // Returns the uid if found, or null if not.
         async function findUserByMobile(mobile) {
             const snapshot = await db.ref('users')
                 .orderByChild('mobile')
                 .equalTo(mobile)
                 .once('value');
-
             if (snapshot.exists()) {
                 const data = snapshot.val();
                 const uid = Object.keys(data)[0];
@@ -519,104 +759,98 @@
         }
 
         // ============================================================
-        // 🚀 REGISTRATION FLOW
+        // 💾 SAVE ACCOUNT + PIN TO FIREBASE
         // ============================================================
-        regForm.onsubmit = async (e) => {
-            e.preventDefault();
-
-            const mobile = document.getElementById('u-mobile').value.trim();
-            const fullName = document.getElementById('u-name').value.trim();
-            const password = pass.value;
-            const confirmPass = cpass.value;
-            const refCode = document.getElementById('u-ref').value.trim() || "NONE";
-            const birthday = document.getElementById('u-bday').value;
-
-            // Client-side validation
-            if (password !== confirmPass) return;
-            if (!/^[0-9]{11}$/.test(mobile)) {
-                alert("Mali: Mobile number dapat 11 digits (09XXXXXXXXX).");
-                return;
-            }
-            if (fullName.length < 2) {
-                alert("Mali: Ilagay ang buong pangalan.");
-                return;
-            }
-
-            submitBtn.disabled = true;
-            submitBtn.innerText = "Sinasali ka na... ⏳";
+        async function saveAccountWithPin(mobile, pin) {
+            pinStageLabel.textContent = 'Saving...';
+            pinBoxes.forEach(b => {
+                b.classList.add('filled');
+                b.textContent = '•';
+            });
 
             try {
-                // STEP 1: Check if mobile number already exists in database
-                const existingUser = await findUserByMobile(mobile);
-                if (existingUser) {
-                    alert("⚠️ May account na ang mobile number na ito. Mag-login na lang o gumamit ng ibang number.");
-                    submitBtn.disabled = false;
-                    submitBtn.innerText = "SUMALI NA! ⚡";
+                // 1. Check if mobile already registered
+                const existing = await findUserByMobile(mobile);
+                if (existing) {
+                    pinStageLabel.textContent = 'Account already exists';
+                    pinErrorMsg.textContent = '⚠️ May account na ang mobile number na ito.';
+                    pinErrorMsg.style.display = 'block';
+                    pinStatus.classList.remove('red');
+                    pinStatus.classList.add('green');
+                    pinStatusText.textContent = 'COMPLETED — Redirecting to login...';
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1800);
                     return;
                 }
 
-                // STEP 2: Create Firebase Auth account (mobile-based shim email)
-                const fakeEmail = mobile + "@iponhub.local";
-                const userCredential = await auth.createUserWithEmailAndPassword(fakeEmail, password);
+                // 2. Create Firebase Auth account (mobile shim email + PIN as password)
+                const fakeEmail = mobile + '@iponhub.local';
+                const userCredential = await auth.createUserWithEmailAndPassword(fakeEmail, pin);
                 const user = userCredential.user;
 
-                // STEP 3: Generate unique referral code for this user
-                const myReferralCode = await generateUniqueReferralCode(fullName);
+                // 3. Generate unique referral code
+                const myReferralCode = await generateUniqueReferralCode();
 
-                // STEP 4: Save user data to Realtime Database
+                // 4. Save user data under users/{uid}, keyed by mobile
                 const userData = {
-                    full_name: fullName,
                     mobile: mobile,
-                    bday: birthday,
-                    nick_name: "",
-                    account_status: "Free",
+                    pin_set: true,
+                    account_status: 'Free',
                     balance: 0,
-                    referral_code_used: refCode,
-                    my_referral_code: myReferralCode,   // ✅ unique code assigned
-                    role: "user",
+                    my_referral_code: myReferralCode,
+                    referral_code_used: 'NONE',
+                    role: 'user',
                     created_at: new Date().toISOString()
                 };
 
                 await db.ref('users/' + user.uid).set(userData);
 
-                // STEP 5: Index the referral code so others can look it up
-                await db.ref('referral_codes/' + myReferralCode).set({
+                // 5. Also index by mobile number (para madaling hanapin sa login/recovery)
+                await db.ref('mobile_index/' + mobile).set({
                     uid: user.uid,
-                    owner_name: fullName,
                     created_at: new Date().toISOString()
                 });
 
-                // STEP 6: If a referral code was used, credit the referrer (optional)
-                if (refCode !== "NONE") {
-                    try {
-                        const refSnap = await db.ref('referral_codes/' + refCode).once('value');
-                        if (refSnap.exists()) {
-                            const referrerUid = refSnap.val().uid;
-                            // Increment referral count for the referrer
-                            await db.ref('users/' + referrerUid + '/referral_count')
-                                .transaction(count => (count || 0) + 1);
-                        }
-                    } catch (refErr) {
-                        console.warn("Referral credit skipped:", refErr);
-                    }
-                }
+                // 6. Index referral code
+                await db.ref('referral_codes/' + myReferralCode).set({
+                    uid: user.uid,
+                    mobile: mobile,
+                    created_at: new Date().toISOString()
+                });
 
-                alert("Welcome sa IponHub, " + fullName + "! ⚡🦸\n\nAng iyong referral code: " + myReferralCode);
-                window.location.href = "dashboard.html";
+                // 7. ✅ Success — neon green indicator
+                pinStatus.classList.remove('red');
+                pinStatus.classList.add('green');
+                pinStatusText.textContent = 'COMPLETED — Account created!';
+                pinStageLabel.textContent = 'COMPLETED ✓';
+
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
 
             } catch (error) {
-                // Handle Firebase auth errors gracefully
+                console.error(error);
                 let msg = error.message;
                 if (error.code === 'auth/email-already-in-use') {
-                    msg = "May account na ang mobile number na ito. Mag-login na lang.";
+                    msg = 'May account na ang mobile number na ito.';
                 } else if (error.code === 'auth/weak-password') {
-                    msg = "Masyadong mahina ang password. Gumamit ng 6+ characters.";
+                    msg = 'Masyadong mahina ang PIN. Subukan ulit.';
                 }
-                alert("Mali: " + msg);
-                submitBtn.disabled = false;
-                submitBtn.innerText = "SUMALI NA! ⚡";
+                pinErrorMsg.textContent = '⚠️ ' + msg;
+                pinErrorMsg.style.display = 'block';
+
+                // Reset PIN entry
+                setTimeout(() => {
+                    pinStage = 'enter';
+                    firstPin = '';
+                    currentPin = '';
+                    updatePinBoxes();
+                    pinStageLabel.textContent = 'Enter 4-digit PIN';
+                    pinErrorMsg.style.display = 'none';
+                }, 1800);
             }
-        };
+        }
     </script>
 </body>
 </html>
