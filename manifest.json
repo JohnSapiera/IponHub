@@ -1,0 +1,12 @@
+{
+  "name": "IponHub",
+  "short_name": "IponHub",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#E62429",
+  "icons": [
+    { "src": "photos/avengers.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "photos/avengers.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
