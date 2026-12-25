@@ -21,6 +21,13 @@
             --neon-blue: #00E5FF;
             --neon-red: #FF3D00;
             --cloud-shadow: rgba(129, 212, 250, 0.6);
+
+            /* ⚡ THOR THEME COLORS */
+            --thor-blue: #38BDF8;
+            --thor-red: #ED1C24;
+            --thor-silver: #C0C0C0;
+            --thor-gold: #FDE137;
+            --thor-navy: #002E6D;
         }
 
         body {
@@ -89,7 +96,34 @@
             100% { background-position: -100% 0; }
         }
 
-        /* IPHONE FRAME */
+        /* ⚡ THOR CHIBI — nakadungaw sa 1 o'clock (likod ng container) */
+        .thor-peek {
+            position: fixed;
+            top: 12%;
+            right: 6%;
+            width: 130px;
+            height: 130px;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.85;
+            filter: drop-shadow(0 8px 18px rgba(0, 46, 109, 0.35));
+            animation: thorFloat 4s ease-in-out infinite;
+        }
+
+        .thor-peek img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            mix-blend-mode: multiply;
+        }
+
+        @keyframes thorFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+
+        /* IPHONE FRAME — intact neon green */
         .iphone-frame {
             width: 92%;
             max-width: 360px;
@@ -99,6 +133,7 @@
             border-radius: 50px;
             box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.15);
             position: relative;
+            z-index: 10;
             animation: float 5s ease-in-out infinite;
         }
 
@@ -133,16 +168,82 @@
 
         .balance-amount span { color: var(--brand-green); font-size: 22px; }
 
-        .refresh-circle {
-            width: 34px; height: 34px;
-            background: white;
-            border: 1.5px solid var(--neon-green);
+        /* ⚡ MJOLNIR REFRESH BUTTON */
+        .mjolnir-refresh {
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
+            background: linear-gradient(145deg, var(--thor-silver), #E8E8E8);
+            border: 2px solid var(--thor-blue);
             display: flex;
             justify-content: center;
             align-items: center;
             cursor: pointer;
             transition: 0.3s;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.35);
+            overflow: visible;
+        }
+
+        .mjolnir-refresh:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.65);
+            border-color: var(--thor-gold);
+        }
+
+        .mjolnir-refresh svg {
+            width: 24px;
+            height: 24px;
+            transition: transform 0.3s ease;
+        }
+
+        .mjolnir-refresh:hover svg {
+            transform: rotate(-15deg) scale(1.1);
+        }
+
+        /* Smash + Crack effect */
+        .mjolnir-refresh.smashing {
+            animation: smashShake 0.45s ease-in-out;
+        }
+
+        .mjolnir-refresh.smashing svg {
+            animation: hammerSmash 0.45s ease-in-out;
+        }
+
+        @keyframes smashShake {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            15% { transform: translate(-4px, 2px) rotate(-6deg); }
+            30% { transform: translate(4px, -2px) rotate(6deg); }
+            45% { transform: translate(-3px, 1px) rotate(-4deg); }
+            60% { transform: translate(3px, -1px) rotate(4deg); }
+            75% { transform: translate(-2px, 0px) rotate(-2deg); }
+        }
+
+        @keyframes hammerSmash {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-45deg) scale(1.3); }
+            50% { transform: rotate(15deg) scale(0.9); }
+            75% { transform: rotate(-10deg) scale(1.1); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+
+        /* Crack overlay effect */
+        .mjolnir-refresh.smashing::after {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 30% 40%, rgba(56, 189, 248, 0.6) 0%, transparent 30%),
+                radial-gradient(circle at 70% 60%, rgba(253, 225, 55, 0.5) 0%, transparent 35%),
+                radial-gradient(circle at 50% 50%, rgba(237, 28, 36, 0.4) 0%, transparent 50%);
+            animation: crackFlash 0.45s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes crackFlash {
+            0% { opacity: 1; transform: scale(0.8); }
+            100% { opacity: 0; transform: scale(1.6); }
         }
 
         .btn-dash {
@@ -154,8 +255,30 @@
             text-transform: uppercase;
         }
 
-        .btn-cashin   { background: var(--brand-green); color: white; }
-        .btn-withdraw { border: 2.5px solid var(--brand-green); color: var(--brand-green); }
+        /* ⚡ THOR THEME BUTTONS (Neon Blue + Red + Silver) */
+        .btn-cashin {
+            background: linear-gradient(135deg, var(--thor-blue) 0%, var(--thor-navy) 100%);
+            color: white;
+            border: 2px solid var(--thor-silver);
+            box-shadow: 0 6px 18px rgba(56, 189, 248, 0.35);
+        }
+
+        .btn-withdraw {
+            background: linear-gradient(135deg, var(--thor-red) 0%, #B91C1C 100%);
+            color: white;
+            border: 2px solid var(--thor-silver);
+            box-shadow: 0 6px 18px rgba(237, 28, 36, 0.35);
+        }
+
+        .btn-cashin:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(56, 189, 248, 0.55);
+        }
+
+        .btn-withdraw:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(237, 28, 36, 0.55);
+        }
 
         /* ── PROSPECTING ICON ── */
         .paper-bg {
@@ -180,7 +303,6 @@
             transition: transform 0.4s ease, bottom 0.4s ease, right 0.4s ease;
         }
 
-        /* Magnifier scan animation on hover */
         .group:hover .magnifier {
             animation: scanPaper 1s ease-in-out infinite alternate;
         }
@@ -224,7 +346,6 @@
         .coin-icon:hover { transform: rotate(360deg) scale(1.1); }
         .peso-sign { font-weight: 900; color: #8B4513; font-size: 22px; }
 
-        /* ── ICON ROW ALIGNMENT FIX ── */
         .icon-row {
             display: flex;
             align-items: center;
@@ -315,6 +436,22 @@
             opacity: 1;
             pointer-events: auto;
         }
+
+        /* Balance sync indicator */
+        .balance-sync-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--neon-green);
+            margin-left: 6px;
+            animation: pulseDot 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; box-shadow: 0 0 6px var(--neon-green); }
+            50% { opacity: 0.4; box-shadow: 0 0 2px var(--neon-green); }
+        }
     </style>
 </head>
 <body>
@@ -342,6 +479,11 @@
         </div>
     </div>
 
+    <!-- ⚡ THOR CHIBI — nakadungaw sa 1 o'clock (likod ng container) -->
+    <div class="thor-peek">
+        <img src="photos/thor.jpg" alt="Thor Chibi">
+    </div>
+
     <!-- IPHONE DASHBOARD -->
     <div class="iphone-frame">
         <div class="white-stroke">
@@ -352,11 +494,23 @@
                     <div class="wallet-wrap">
                         <div class="balance-header flex justify-between">
                             <div>
-                                <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Current Balance</p>
-                                <h1 class="balance-amount"><span>&#8369;</span>1,000,000.00</h1>
+                                <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">
+                                    Current Balance
+                                    <span class="balance-sync-dot" id="syncDot"></span>
+                                </p>
+                                <h1 class="balance-amount"><span>&#8369;</span><span id="balanceValue">0.00</span></h1>
                             </div>
-                            <div class="refresh-circle" onclick="location.reload()">
-                                <span class="text-green-600 font-bold">&#8635;</span>
+                            <!-- ⚡ MJOLNIR REFRESH BUTTON -->
+                            <div class="mjolnir-refresh" id="mjolnirRefresh" title="Smash to refresh balance">
+                                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <!-- Hammer head -->
+                                    <rect x="6" y="4" width="20" height="10" rx="2" fill="#C0C0C0" stroke="#002E6D" stroke-width="1.5"/>
+                                    <rect x="9" y="6" width="14" height="6" rx="1" fill="#E8E8E8"/>
+                                    <!-- Hammer handle -->
+                                    <rect x="14" y="14" width="4" height="14" rx="1.5" fill="#8B4513" stroke="#002E6D" stroke-width="1.2"/>
+                                    <!-- Lightning accent -->
+                                    <path d="M16 18 L18 21 L15 21 L17 24" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
                             </div>
                         </div>
                         <div class="action-group flex gap-3 mt-7">
@@ -365,7 +519,7 @@
                         </div>
                     </div>
 
-                    <!-- ICONS — fixed alignment -->
+                    <!-- ICONS -->
                     <div class="icon-row">
 
                         <!-- Prospecting -->
@@ -501,8 +655,129 @@
         </div>
     </div>
 
-    <!-- Modal + Form JS -->
+    <!-- 🔥 FIREBASE SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+
     <script>
+        // ============================================================
+        // ⚙️ FIREBASE CONFIG (synced sa registration/login)
+        // ============================================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyBbZ3i40HZamjh3HjV3wUUJNruGWk4HEdM",
+            authDomain: "test-project-4f927.firebaseapp.com",
+            databaseURL: "https://test-project-4f927.firebaseio.com",
+            projectId: "test-project-4f927",
+            storageBucket: "test-project-4f927.firebasestorage.app",
+            messagingSenderId: "288046018976",
+            appId: "1:288046018976:web:c11b8cad36b263fb89b4c5"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.database();
+
+        // ============================================================
+        // 📱 GET LOGGED-IN MOBILE FROM SESSION
+        // ============================================================
+        function getSavedMobile() {
+            // Check cookie first
+            const nameEQ = "iponhub_saved_mobile=";
+            const ca = document.cookie.split(';');
+            for (let i = 0; i < ca.length; i++) {
+                let c = ca[i].trim();
+                if (c.indexOf(nameEQ) === 0) {
+                    return decodeURIComponent(c.substring(nameEQ.length));
+                }
+            }
+            // Fallback to localStorage
+            return localStorage.getItem('iponhub_saved_mobile');
+        }
+
+        // ============================================================
+        // 💰 BALANCE SYNC — realtime listener sa users/{mobile}/balance
+        // ============================================================
+        const balanceValueEl = document.getElementById('balanceValue');
+        const syncDot = document.getElementById('syncDot');
+        let balanceListener = null;
+        let currentMobile = getSavedMobile();
+
+        function formatPeso(num) {
+            const n = Number(num) || 0;
+            return n.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function attachBalanceListener(mobile) {
+            if (!mobile || !/^[0-9]{11}$/.test(mobile)) {
+                console.warn('No valid mobile session — balance sync skipped.');
+                balanceValueEl.textContent = '0.00';
+                return;
+            }
+
+            // Detach old listener kung meron
+            if (balanceListener) {
+                balanceListener.off();
+            }
+
+            const userRef = db.ref('users/' + mobile + '/balance');
+
+            balanceListener = userRef.on('value', (snapshot) => {
+                const val = snapshot.val();
+                balanceValueEl.textContent = formatPeso(val);
+
+                // Sync dot flash
+                syncDot.style.background = '#39FF14';
+                syncDot.style.boxShadow = '0 0 8px #39FF14';
+                setTimeout(() => {
+                    syncDot.style.boxShadow = '0 0 4px #39FF14';
+                }, 400);
+            }, (error) => {
+                console.error('Balance listener error:', error);
+                syncDot.style.background = '#FF3D00';
+            });
+        }
+
+        // Initial attach
+        attachBalanceListener(currentMobile);
+
+        // Fallback: kung walang saved mobile, subukan ang auth.currentUser
+        auth.onAuthStateChanged((user) => {
+            if (user && !currentMobile) {
+                // Try to find mobile from users/{uid}
+                db.ref('users/' + user.uid).once('value').then((snap) => {
+                    const data = snap.val();
+                    if (data && data.mobile) {
+                        currentMobile = data.mobile;
+                        attachBalanceListener(currentMobile);
+                    }
+                }).catch(() => {});
+            }
+        });
+
+        // ============================================================
+        // ⚡ MJOLNIR REFRESH — smash + crack effect + manual resync
+        // ============================================================
+        const mjolnirBtn = document.getElementById('mjolnirRefresh');
+
+        mjolnirBtn.addEventListener('click', () => {
+            // Smash animation
+            mjolnirBtn.classList.add('smashing');
+            setTimeout(() => mjolnirBtn.classList.remove('smashing'), 500);
+
+            // Manual balance re-fetch (one-time)
+            if (currentMobile) {
+                db.ref('users/' + currentMobile + '/balance').once('value')
+                    .then((snap) => {
+                        const val = snap.val();
+                        balanceValueEl.textContent = formatPeso(val);
+                    })
+                    .catch((err) => console.warn('Refresh error:', err));
+            }
+        });
+
+        // ============================================================
+        // 🪟 MODAL + FORM LOGIC (unchanged)
+        // ============================================================
         function openModal(id) {
             document.getElementById(id).classList.remove('hidden');
             document.getElementById(id).classList.add('flex');
