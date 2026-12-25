@@ -7,12 +7,14 @@
 
     <!-- 🕷️ FAVICON -->
     <link rel="icon" type="image/png" href="photos/avengers.png">
+    <link rel="apple-touch-icon" href="photos/icon-192.png">
 
-    <!-- 📲 PWA MANIFEST -->
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#2E7D32">
+    <!-- 📲 PWA MANIFEST (relative path para sa GitHub Pages subfolder) -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#E62429">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="IponHub">
 
     <script src="https://cdn.tailwindcss.com"></script>
@@ -74,9 +76,7 @@
             display: none;
         }
 
-        .rain-layer.active {
-            display: block;
-        }
+        .rain-layer.active { display: block; }
 
         .rain-layer::before {
             content: '';
@@ -240,9 +240,7 @@
             filter: brightness(1.06);
         }
 
-        .btn-install-app:active {
-            transform: scale(0.98);
-        }
+        .btn-install-app:active { transform: scale(0.98); }
 
         .btn-how-it-works {
             background: rgba(0, 0, 0, 0.30);
@@ -253,6 +251,7 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
+            cursor: pointer;
         }
 
         .btn-how-it-works:hover {
@@ -319,7 +318,7 @@
                 SIGN UP FOR FREE
             </button>
 
-            <!-- 📲 REPLACED "How it Works?" WITH DOWNLOAD / INSTALL IPONHUB APP -->
+            <!-- 📲 DOWNLOAD / INSTALL IPONHUB APP -->
             <button id="howItWorksBtn"
                     class="btn-how-it-works px-10 py-4 rounded-2xl font-bold text-lg shadow-xl text-white">
                 <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:22px;height:22px;">
@@ -350,7 +349,7 @@
         </div>
     </section>
 
-    <!-- 🔔 INSTALL NOTIFICATION (appears on page load) -->
+    <!-- 🔔 INSTALL NOTIFICATION -->
     <div id="installToast"
          class="fixed top-5 left-1/2 -translate-x-1/2 z-[9999] w-[92%] max-w-md
                 bg-gradient-to-r from-blue-700 via-sky-500 to-blue-700
@@ -385,7 +384,6 @@
 
         let deferredPrompt = null;
 
-        // Capture native Android install prompt
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredPrompt = e;
@@ -397,7 +395,6 @@
         }
 
         function triggerInstall() {
-            // 1. Native PWA prompt
             if (deferredPrompt) {
                 deferredPrompt.prompt();
                 deferredPrompt.userChoice.then((choice) => {
@@ -410,29 +407,22 @@
                 return;
             }
 
-            // 2. Already installed
             if (isAppInstalled()) {
                 alert('Naka-install na ang IponHub APP sa device mo! 🎉');
                 return;
             }
 
-            // 3. Fallback — download page / APK
-            window.location.href = 'download_app.html';
+            // Fallback — download page / APK
+            window.location.href = './download_app.html';
         }
 
-        // Toast install button
         toastInstallBtn.addEventListener('click', triggerInstall);
-
-        // Toast close button
         toastCloseBtn.addEventListener('click', () => {
             installToast.classList.add('opacity-0', '-translate-y-32');
             localStorage.setItem('iponhub_install_dismissed', '1');
         });
-
-        // "Download IponHub APP" (dating "How it Works?")
         howItWorksBtn.addEventListener('click', triggerInstall);
 
-        // Auto-show toast after 1.2s kung hindi pa dismissed
         setTimeout(() => {
             if (localStorage.getItem('iponhub_install_dismissed') !== '1') {
                 installToast.classList.remove('opacity-0', '-translate-y-32');
@@ -452,7 +442,6 @@
             const isNight = (hour >= 18 || hour < 5);
             const isSunset = (hour >= 16 && hour < 18);
 
-            // Time-based sky
             if (isNight) {
                 sky.style.background = "linear-gradient(180deg, #0B0E14 0%, #1A237E 100%)";
                 document.documentElement.style.setProperty('--cloud-shadow', 'rgba(0,0,0,0.4)');
@@ -466,13 +455,11 @@
                 document.documentElement.style.setProperty('--cloud-shadow', 'rgba(129, 212, 250, 0.6)');
             }
 
-            // Real-time weather (Argao, Cebu, PH)
             try {
                 const resp = await fetch('https://api.openweathermap.org/data/2.5/weather?q=Argao,Cebu,PH&appid=da0650965e6d628f844b24131df33246&units=metric');
                 const data = await resp.json();
                 const condition = data.weather[0].main;
 
-                // Reset
                 rain.classList.remove('active');
                 sun.classList.remove('active');
                 if (window.lightningTimer) {
@@ -517,7 +504,9 @@
         // ============================================================
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js').catch(() => {});
+                navigator.serviceWorker.register('./sw.js').catch((err) => {
+                    console.warn('SW registration skipped:', err.message);
+                });
             });
         }
     </script>
