@@ -2,7 +2,7 @@
   "name": "IponHub | Smart Community Savings",
   "short_name": "IponHub",
   "description": "Community-driven savings and rewards app.",
-  "start_url": "./login.html",
+  "start_url": "https://johnsapiera.github.io/IponHub/login.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
