@@ -114,7 +114,7 @@
         }
         @keyframes brandShine { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-        /* 🕷️ SPIDER-MAN LOGIN AREA — adjusted spacing */
+        /* 🕷️ SPIDER-MAN LOGIN AREA */
         .spidey-stage {
             position: relative;
             width: 100%;
@@ -125,7 +125,7 @@
             justify-content: center;
             align-items: center;
             z-index: 10;
-            padding-top: 60px; /* 🔧 extra room for chibi above the card */
+            padding-top: 60px;
         }
 
         .login-outer-layer {
@@ -172,7 +172,6 @@
             z-index: 2;
         }
 
-        /* 🕷️ CHIBI SPIDER-MAN — moved higher & slightly larger */
         .spidey-chibi {
             position: absolute;
             width: 98px;
@@ -187,13 +186,13 @@
             z-index: 15;
             left: 50%;
             transform: translateX(-50%);
-            top: -6px; /* 🔧 lifted slightly so it doesn't crowd WELCOME */
+            top: -6px;
         }
         .spidey-chibi img {
             width: 100%; height: 100%; object-fit: cover; display: block;
         }
 
-        .form-content { padding: 42px 25px 20px 25px; } /* 🔧 extra top padding para sa chibi gap */
+        .form-content { padding: 42px 25px 20px 25px; }
 
         .form-title {
             font-family: 'Sora', 'Montserrat', sans-serif;
@@ -208,6 +207,92 @@
 
         .step { display: none; }
         .step.active { display: block; }
+
+        /* ── ALREADY LOGGED IN SESSION BUTTON (Spider theme) ── */
+        .session-login-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 14px 14px;
+            margin-bottom: 10px;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(251,191,36,0.25) 0%, transparent 42%),
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.07) 0px, rgba(255,255,255,0.07) 1px, transparent 1px, transparent 12px),
+                linear-gradient(135deg, var(--spidey-red) 0%, var(--spidey-scarlet) 50%, var(--spidey-blue) 100%);
+            border: 2px solid var(--spidey-gold);
+            border-radius: 14px;
+            color: #fff;
+            cursor: pointer;
+            text-align: left;
+            box-shadow: 0 8px 22px rgba(230,36,41,0.35), inset 0 0 0 1px rgba(251,191,36,0.25);
+            transition: 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .session-login-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.25) 50%, transparent 65%);
+            transform: translateX(-120%);
+            transition: transform 0.6s ease;
+        }
+        .session-login-btn:hover::after { transform: translateX(120%); }
+        .session-login-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(230,36,41,0.5); }
+        .session-login-btn:active { transform: scale(0.985); }
+
+        .session-login-avatar {
+            width: 42px; height: 42px; border-radius: 50%;
+            overflow: hidden; flex-shrink: 0;
+            border: 2px solid var(--spidey-gold);
+            background: #fff;
+            box-shadow: 0 0 12px rgba(251,191,36,0.55);
+        }
+        .session-login-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        .session-login-info { flex: 1; min-width: 0; }
+        .session-login-label {
+            font-size: 9px; font-weight: 800; letter-spacing: 0.8px;
+            text-transform: uppercase; color: rgba(255,255,255,0.85);
+            margin-bottom: 2px;
+        }
+        .session-login-number {
+            font-family: 'Sora', sans-serif;
+            font-size: 15px; font-weight: 800; color: #fff;
+            letter-spacing: 1px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+
+        .session-login-web {
+            width: 26px; height: 26px; flex-shrink: 0;
+            color: var(--spidey-gold);
+            transition: transform 0.4s ease;
+        }
+        .session-login-btn:hover .session-login-web { transform: rotate(20deg) scale(1.1); }
+
+        /* Switch User link under the session button */
+        .switch-user-row {
+            display: flex; justify-content: center;
+            margin-bottom: 4px;
+        }
+        .switch-user-btn {
+            background: transparent;
+            border: 1.5px solid var(--spidey-red);
+            color: var(--spidey-red);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 10px; font-weight: 800;
+            padding: 6px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            transition: 0.2s;
+        }
+        .switch-user-btn:hover {
+            background: var(--spidey-red);
+            color: #fff;
+        }
 
         /* ── STEP 1: MOBILE INPUT ── */
         .input-group { margin-bottom: 12px; }
@@ -284,28 +369,6 @@
             border-color: #B5BBCF; box-shadow: none; color: #6B7391;
         }
 
-        /* Saved session banner */
-        .saved-session-banner {
-            display: none;
-            align-items: center; justify-content: space-between;
-            padding: 10px 12px; margin-bottom: 10px;
-            background: linear-gradient(135deg, rgba(230,36,41,0.06), rgba(29,78,216,0.06));
-            border: 1.5px solid rgba(230,36,41,0.20);
-            border-radius: 10px;
-            font-size: 11px; font-weight: 700; color: var(--spidey-navy);
-        }
-        .saved-session-banner.show { display: flex; }
-        .switch-user-btn {
-            background: transparent; border: 1.5px solid var(--spidey-red);
-            color: var(--spidey-red); font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 10px; font-weight: 800; padding: 5px 10px;
-            border-radius: 8px; cursor: pointer; text-transform: uppercase;
-            letter-spacing: 0.5px; transition: 0.2s;
-        }
-        .switch-user-btn:hover {
-            background: var(--spidey-red); color: #fff;
-        }
-
         .forgot-link {
             display: block; text-align: right; font-size: 11px;
             color: var(--spidey-red); text-decoration: none;
@@ -346,10 +409,7 @@
             position: relative;
             z-index: 1;
         }
-        .pin-box.filled {
-            background: #ffffff;
-        }
-        /* 🕷️ NEON RED / BLUE ALTERNATING SEQUENCE */
+        .pin-box.filled { background: #ffffff; }
         .pin-box.neon-red {
             border-color: var(--neon-red);
             color: var(--neon-red);
@@ -549,29 +609,20 @@
                     <h2 class="form-title"><span class="accent">🕷️</span> Welcome <span class="accent">🕷️</span></h2>
 
                     <!-- ══════════════════════════════════════════
-                         STEP 1: 11-DIGIT MOBILE NUMBER
+                         STEP 1: MOBILE NUMBER (hidden if already logged in)
                          ══════════════════════════════════════════ -->
                     <div class="step active" id="step-mobile">
 
-                        <div class="saved-session-banner" id="saved-session-banner">
-                            <span id="saved-session-text">Saved: 09XXXXXXXXX</span>
-                            <button type="button" class="switch-user-btn" id="switch-user-btn">Switch User</button>
-                        </div>
-
-                        <div class="input-group">
-                            <label>📱 Mobile Number (11 digits)</label>
-                            <input type="tel" class="form-control" id="login-mobile"
-                                   placeholder="09XXXXXXXXX" maxlength="11"
-                                   inputmode="numeric" autocomplete="off">
-                        </div>
-
-                        <div class="status-indicator red" id="mobile-status">
-                            <span class="dot"></span>
-                            <span id="mobile-status-text">Enter your 11-digit mobile number</span>
-                        </div>
-
-                        <button type="button" class="btn-continue" id="btn-continue" disabled>
-                            <svg class="web-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:20px;height:20px;">
+                        <!-- ✅ ALREADY LOGGED IN SESSION BUTTON (visible inside button) -->
+                        <button type="button" class="session-login-btn" id="session-login-btn" style="display:none;">
+                            <div class="session-login-avatar">
+                                <img src="photos/spiderman.jpg" alt="Spider-Man">
+                            </div>
+                            <div class="session-login-info">
+                                <div class="session-login-label">Already Logged In</div>
+                                <div class="session-login-number" id="session-login-number">09XXXXXXXXX</div>
+                            </div>
+                            <svg class="session-login-web" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                 <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                                     <line x1="16" y1="16" x2="16" y2="3"/>
                                     <line x1="16" y1="16" x2="16" y2="29"/>
@@ -585,8 +636,44 @@
                                     <path d="M16 5.5 C21.8 5.5 26.5 10.2 26.5 16 C26.5 21.8 21.8 26.5 16 26.5 C10.2 26.5 5.5 21.8 5.5 16 C5.5 10.2 10.2 5.5 16 5.5 Z" fill="none"/>
                                 </g>
                             </svg>
-                            <span>CONTINUE</span>
                         </button>
+
+                        <div class="switch-user-row" id="switch-user-row" style="display:none;">
+                            <button type="button" class="switch-user-btn" id="switch-user-btn">Switch User</button>
+                        </div>
+
+                        <!-- Fresh login form (hidden when session active) -->
+                        <div id="fresh-login-block">
+                            <div class="input-group">
+                                <label>📱 Mobile Number (11 digits)</label>
+                                <input type="tel" class="form-control" id="login-mobile"
+                                       placeholder="09XXXXXXXXX" maxlength="11"
+                                       inputmode="numeric" autocomplete="off">
+                            </div>
+
+                            <div class="status-indicator red" id="mobile-status">
+                                <span class="dot"></span>
+                                <span id="mobile-status-text">Enter your 11-digit mobile number</span>
+                            </div>
+
+                            <button type="button" class="btn-continue" id="btn-continue" disabled>
+                                <svg class="web-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:20px;height:20px;">
+                                    <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="16" y1="16" x2="16" y2="3"/>
+                                        <line x1="16" y1="16" x2="16" y2="29"/>
+                                        <line x1="16" y1="16" x2="3" y2="16"/>
+                                        <line x1="16" y1="16" x2="29" y2="16"/>
+                                        <line x1="16" y1="16" x2="6.5" y2="6.5"/>
+                                        <line x1="16" y1="16" x2="25.5" y2="25.5"/>
+                                        <line x1="16" y1="16" x2="25.5" y2="6.5"/>
+                                        <line x1="16" y1="16" x2="6.5" y2="25.5"/>
+                                        <path d="M16 9.5 C19.5 9.5 22.5 12.5 22.5 16 C22.5 19.5 19.5 22.5 16 22.5 C12.5 22.5 9.5 19.5 9.5 16 C9.5 12.5 12.5 9.5 16 9.5 Z" fill="none"/>
+                                        <path d="M16 5.5 C21.8 5.5 26.5 10.2 26.5 16 C26.5 21.8 21.8 26.5 16 26.5 C10.2 26.5 5.5 21.8 5.5 16 C5.5 10.2 10.2 5.5 16 5.5 Z" fill="none"/>
+                                    </g>
+                                </svg>
+                                <span>CONTINUE</span>
+                            </button>
+                        </div>
 
                         <a href="forgot_pw.html" class="forgot-link">Forgot PIN?</a>
                     </div>
@@ -721,8 +808,11 @@
         const mobileStatus = document.getElementById('mobile-status');
         const mobileStatusText = document.getElementById('mobile-status-text');
         const btnContinue = document.getElementById('btn-continue');
-        const savedBanner = document.getElementById('saved-session-banner');
-        const savedText = document.getElementById('saved-session-text');
+        const freshLoginBlock = document.getElementById('fresh-login-block');
+
+        const sessionLoginBtn = document.getElementById('session-login-btn');
+        const sessionLoginNumber = document.getElementById('session-login-number');
+        const switchUserRow = document.getElementById('switch-user-row');
         const switchUserBtn = document.getElementById('switch-user-btn');
 
         const stepMobile = document.getElementById('step-mobile');
@@ -753,10 +843,11 @@
         let firstPin = '';
         let currentPin = '';
         let isReturningSession = false;
+        let hasSavedSession = false;
         let mobileCheckTimer = null;
 
         // ============================================================
-        // 🔐 PIN → AUTH PASSWORD SHIM (same as registration)
+        // 🔐 PIN → AUTH PASSWORD SHIM
         // ============================================================
         function pinToAuthPassword(pin) {
             return 'ipon_' + pin + '_hub2026';
@@ -780,28 +871,36 @@
         spideyCloseBtn.onclick = () => { hideSpideyPopup(); };
 
         // ============================================================
-        // 📱 SAVED SESSION ON LOAD
+        // 📱 SAVED SESSION CHECK ON LOAD
         // ============================================================
-        (function loadSavedSession() {
+        function applySavedSessionUI(savedMobile) {
+            hasSavedSession = true;
+            currentMobile = savedMobile;
+            isReturningSession = true;
+
+            // Show Spider session button, hide fresh mobile form
+            sessionLoginNumber.textContent = savedMobile;
+            sessionLoginBtn.style.display = 'flex';
+            switchUserRow.style.display = 'flex';
+            freshLoginBlock.style.display = 'none';
+        }
+
+        (function initSession() {
             const savedMobile = getCookie(SAVED_MOBILE_KEY) || localStorage.getItem(SAVED_MOBILE_KEY);
             if (savedMobile && /^[0-9]{11}$/.test(savedMobile)) {
-                currentMobile = savedMobile;
-                isReturningSession = true;
-                mobileInput.value = savedMobile;
-                savedText.textContent = 'Saved: ' + savedMobile;
-                savedBanner.classList.add('show');
-                mobileStatus.classList.remove('red');
-                mobileStatus.classList.add('green');
-                mobileStatusText.textContent = 'Welcome back! Click CONTINUE';
-                btnContinue.disabled = false;
+                applySavedSessionUI(savedMobile);
+            } else {
+                // No saved session — show normal mobile input
+                sessionLoginBtn.style.display = 'none';
+                switchUserRow.style.display = 'none';
+                freshLoginBlock.style.display = 'block';
             }
         })();
 
         // ============================================================
-        // 🔍 FIND USER BY MOBILE (Firebase)
+        // 🔍 FIND USER BY MOBILE
         // ============================================================
         async function findUserByMobile(mobile) {
-            // 1. users/{mobile} — direct lookup (registration saves here)
             try {
                 const snap = await db.ref('users/' + mobile).once('value');
                 if (snap.exists()) {
@@ -814,13 +913,11 @@
                 console.warn('users/{mobile} read skipped:', e.message);
             }
 
-            // 2. mobile_index/{mobile}
             try {
                 const idxSnap = await db.ref('mobile_index/' + mobile).once('value');
                 if (idxSnap.exists()) {
                     const val = idxSnap.val();
                     if (val && typeof val === 'object' && typeof val.uid === 'string' && val.uid.length > 0) {
-                        // Get full user data
                         const userSnap = await db.ref('users/' + val.uid).once('value');
                         const userData = userSnap.val() || {};
                         return { uid: val.uid, data: userData, key: 'users/' + val.uid };
@@ -834,7 +931,59 @@
         }
 
         // ============================================================
-        // 📱 STEP 1: MOBILE INPUT HANDLER
+        // 🕷️ SESSION LOGIN BUTTON (already logged in)
+        // ============================================================
+        sessionLoginBtn.addEventListener('click', async () => {
+            const mobile = currentMobile;
+            if (!/^[0-9]{11}$/.test(mobile)) return;
+
+            // Go straight to PIN step — single "Confirm 4-digit PIN"
+            isReturningSession = true;
+            pinStage = 'confirm';          // 🔑 returning session: direct confirm
+            firstPin = '';
+            currentPin = '';
+            updatePinBoxes();
+            pinErrorMsg.style.display = 'none';
+            pinStageLabel.textContent = 'Confirm 4-digit PIN';
+            pinStatus.classList.remove('green');
+            pinStatus.classList.add('red');
+            pinStatusText.textContent = 'Enter your 4-digit PIN to continue';
+
+            stepMobile.classList.remove('active');
+            stepPin.classList.add('active');
+        });
+
+        // ============================================================
+        // 🔄 SWITCH USER
+        // ============================================================
+        switchUserBtn.addEventListener('click', () => {
+            deleteCookie(SAVED_MOBILE_KEY);
+            deleteCookie('iponhub_session');
+            localStorage.removeItem(SAVED_MOBILE_KEY);
+            localStorage.removeItem('iponhub_session');
+
+            currentMobile = '';
+            isReturningSession = false;
+            hasSavedSession = false;
+
+            sessionLoginBtn.style.display = 'none';
+            switchUserRow.style.display = 'none';
+            freshLoginBlock.style.display = 'block';
+
+            mobileInput.value = '';
+            mobileStatus.classList.remove('green');
+            mobileStatus.classList.add('red');
+            mobileStatusText.textContent = 'Enter your 11-digit mobile number';
+            btnContinue.disabled = true;
+
+            // Ensure we're on mobile step
+            stepPin.classList.remove('active');
+            stepMobile.classList.add('active');
+            mobileInput.focus();
+        });
+
+        // ============================================================
+        // 📱 FRESH LOGIN: MOBILE INPUT
         // ============================================================
         mobileInput.addEventListener('input', (e) => {
             e.target.value = e.target.value.replace(/\D/g, '').slice(0, 11);
@@ -843,22 +992,9 @@
             if (mobileCheckTimer) clearTimeout(mobileCheckTimer);
 
             if (val.length === 11) {
-                // Check if it's the same as saved mobile
-                const savedMobile = getCookie(SAVED_MOBILE_KEY) || localStorage.getItem(SAVED_MOBILE_KEY);
-                if (savedMobile && savedMobile === val) {
-                    currentMobile = val;
-                    isReturningSession = true;
-                    mobileStatus.classList.remove('red');
-                    mobileStatus.classList.add('green');
-                    mobileStatusText.textContent = 'Welcome back! Click CONTINUE';
-                    btnContinue.disabled = false;
-                    return;
-                }
-
-                isReturningSession = false;
                 currentMobile = val;
+                isReturningSession = false;
 
-                // Quick DB existence check
                 mobileStatus.classList.remove('green');
                 mobileStatus.classList.add('red');
                 mobileStatusText.textContent = 'Checking...';
@@ -886,7 +1022,6 @@
                     }
                 }, 300);
             } else {
-                isReturningSession = false;
                 mobileStatus.classList.remove('green');
                 mobileStatus.classList.add('red');
                 if (val.length === 0) {
@@ -898,7 +1033,6 @@
             }
         });
 
-        // Prevent non-digit keypress
         mobileInput.addEventListener('keypress', (e) => {
             if (!/[0-9]/.test(e.key) && e.key !== 'Backspace' && e.key !== 'Tab') {
                 e.preventDefault();
@@ -906,7 +1040,7 @@
         });
 
         // ============================================================
-        // 🚀 CONTINUE BUTTON
+        // 🚀 CONTINUE BUTTON (fresh login)
         // ============================================================
         btnContinue.addEventListener('click', async () => {
             const mobile = mobileInput.value.trim();
@@ -917,8 +1051,6 @@
             }
 
             currentMobile = mobile;
-
-            // Verify user exists in Firebase
             btnContinue.disabled = true;
             const originalHTML = btnContinue.innerHTML;
             btnContinue.innerHTML = '<span>Checking... ⏳</span>';
@@ -927,7 +1059,6 @@
                 const found = await findUserByMobile(mobile);
 
                 if (!found) {
-                    // 🕷️ Not registered → Spider-Man popup
                     btnContinue.disabled = false;
                     btnContinue.innerHTML = originalHTML;
                     showSpideyPopup(
@@ -937,24 +1068,18 @@
                     return;
                 }
 
-                // ✅ User exists — check if returning session
-                const savedMobile = getCookie(SAVED_MOBILE_KEY) || localStorage.getItem(SAVED_MOBILE_KEY);
-                isReturningSession = (savedMobile === mobile);
-
-                // Go to PIN step
+                // ✅ User exists — first-time login on this browser:
+                // Enter 4-digit PIN → Confirm 4-digit PIN
+                isReturningSession = false;
                 pinStage = 'enter';
                 firstPin = '';
                 currentPin = '';
                 updatePinBoxes();
                 pinErrorMsg.style.display = 'none';
-                pinStageLabel.textContent = isReturningSession
-                    ? 'Enter your 4-digit PIN'
-                    : 'Enter 4-digit PIN (First-time setup)';
+                pinStageLabel.textContent = 'Enter 4-digit PIN';
                 pinStatus.classList.remove('green');
                 pinStatus.classList.add('red');
-                pinStatusText.textContent = isReturningSession
-                    ? 'One entry — no confirmation needed'
-                    : 'Enter PIN, then confirm PIN';
+                pinStatusText.textContent = 'Enter PIN, then confirm PIN';
 
                 stepMobile.classList.remove('active');
                 stepPin.classList.add('active');
@@ -969,30 +1094,10 @@
         });
 
         // ============================================================
-        // 🔄 SWITCH USER
-        // ============================================================
-        switchUserBtn.addEventListener('click', () => {
-            deleteCookie(SAVED_MOBILE_KEY);
-            deleteCookie('iponhub_session');
-            localStorage.removeItem(SAVED_MOBILE_KEY);
-            localStorage.removeItem('iponhub_session');
-            currentMobile = '';
-            isReturningSession = false;
-            mobileInput.value = '';
-            savedBanner.classList.remove('show');
-            mobileStatus.classList.remove('green');
-            mobileStatus.classList.add('red');
-            mobileStatusText.textContent = 'Enter your 11-digit mobile number';
-            btnContinue.disabled = true;
-            mobileInput.focus();
-        });
-
-        // ============================================================
         // 🎹 PIN KEYPAD — alternating neon red/blue + web effect
         // ============================================================
         function applyNeonColor(box, index) {
             box.classList.remove('neon-red', 'neon-blue', 'active');
-            // Sequence: index 0 = red, 1 = blue, 2 = red, 3 = blue
             if (index % 2 === 0) {
                 box.classList.add('neon-red');
             } else {
@@ -1025,7 +1130,6 @@
             }
         });
 
-        // Physical keyboard support
         document.addEventListener('keydown', (e) => {
             if (!stepPin.classList.contains('active')) return;
             if (/^[0-9]$/.test(e.key)) {
@@ -1045,7 +1149,6 @@
         });
 
         function updatePinBoxes() {
-            // Toggle web bg "typing" state
             if (currentPin.length > 0) {
                 pinDisplay.classList.add('typing');
             } else {
@@ -1058,7 +1161,7 @@
                 if (i < currentPin.length) {
                     box.textContent = currentPin[i];
                     box.classList.add('filled');
-                    applyNeonColor(box, i); // 🕷️ alternating red/blue
+                    applyNeonColor(box, i);
                 } else {
                     box.textContent = '';
                     if (i === currentPin.length) {
@@ -1072,14 +1175,15 @@
         // ✅ HANDLE PIN COMPLETE
         // ============================================================
         async function handlePinComplete() {
-            if (pinStage === 'enter') {
-                // If returning session, skip confirmation → verify directly
-                if (isReturningSession) {
-                    await verifyPinAndLogin(currentMobile, currentPin);
-                    return;
-                }
+            // 🔑 Returning / already-logged-in session:
+            // Single PIN entry only → verify directly
+            if (isReturningSession) {
+                await verifyPinAndLogin(currentMobile, currentPin);
+                return;
+            }
 
-                // First-time: save first PIN, ask for confirmation
+            // Fresh login: Enter → Confirm flow
+            if (pinStage === 'enter') {
                 firstPin = currentPin;
                 currentPin = '';
                 pinStage = 'confirm';
@@ -1089,8 +1193,9 @@
                 return;
             }
 
-            // pinStage === 'confirm'
+            // Confirm stage
             if (currentPin !== firstPin) {
+                pinErrorMsg.textContent = '⚠️ Hindi tugma ang PIN! Subukan ulit.';
                 pinErrorMsg.style.display = 'block';
                 pinBoxes.forEach(b => b.classList.add('error'));
                 setTimeout(() => {
@@ -1099,12 +1204,11 @@
                     currentPin = '';
                     updatePinBoxes();
                     pinErrorMsg.style.display = 'none';
-                    pinStageLabel.textContent = 'Enter 4-digit PIN (First-time setup)';
+                    pinStageLabel.textContent = 'Enter 4-digit PIN';
                 }, 900);
                 return;
             }
 
-            // ✅ Confirm matched — verify with Firebase
             await verifyPinAndLogin(currentMobile, firstPin);
         }
 
@@ -1119,7 +1223,6 @@
             });
 
             try {
-                // 1. Check user in DB
                 const found = await findUserByMobile(mobile);
                 if (!found) {
                     showSpideyPopup('Not Registered!', 'Walang account sa mobile number na ito.');
@@ -1130,18 +1233,15 @@
                 const storedPin = String(found.data.pin || '');
                 const storedMobile = String(found.data.mobile || mobile);
 
-                // 2. Verify PIN
                 if (storedPin !== pin) {
                     pinErrorMsg.textContent = '⚠️ Mali ang PIN! Subukan ulit.';
                     pinErrorMsg.style.display = 'block';
                     pinBoxes.forEach(b => b.classList.add('error'));
-                    setTimeout(() => {
-                        resetPinStep();
-                    }, 1000);
+                    setTimeout(() => resetPinStep(), 1000);
                     return;
                 }
 
-                // 3. ✅ PIN correct — sign in via Firebase Auth
+                // Sign in via Firebase Auth (mobile shim email + padded PIN)
                 const fakeEmail = mobileToEmail(mobile);
                 const authPassword = pinToAuthPassword(pin);
 
@@ -1150,16 +1250,14 @@
                     const cred = await auth.signInWithEmailAndPassword(fakeEmail, authPassword);
                     user = cred.user;
                 } catch (authErr) {
-                    // If auth record exists with different password, fallback to existing auth
                     console.warn('Auth sign-in issue:', authErr.message);
-                    // Try to get current auth user
                     user = auth.currentUser;
                     if (!user) {
                         throw new Error('Hindi ma-verify sa Firebase Auth. Subukan ulit.');
                     }
                 }
 
-                // 4. Save session (cookie + localStorage)
+                // Save session in browser (cookie + localStorage)
                 const sessionData = {
                     uid: user.uid || found.uid,
                     mobile: storedMobile,
@@ -1171,7 +1269,6 @@
                 localStorage.setItem('iponhub_session', JSON.stringify(sessionData));
                 localStorage.setItem(SAVED_MOBILE_KEY, mobile);
 
-                // 5. Success indicator + redirect
                 pinStatus.classList.remove('red');
                 pinStatus.classList.add('green');
                 pinStatusText.textContent = 'COMPLETED — Redirecting to Dashboard...';
@@ -1190,14 +1287,14 @@
         }
 
         function resetPinStep() {
-            pinStage = 'enter';
+            pinStage = isReturningSession ? 'confirm' : 'enter';
             firstPin = '';
             currentPin = '';
             updatePinBoxes();
             pinErrorMsg.style.display = 'none';
             pinStageLabel.textContent = isReturningSession
-                ? 'Enter your 4-digit PIN'
-                : 'Enter 4-digit PIN (First-time setup)';
+                ? 'Confirm 4-digit PIN'
+                : 'Enter 4-digit PIN';
         }
 
         // ============================================================
