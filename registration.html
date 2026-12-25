@@ -234,6 +234,10 @@
         .btn-setup-pin.visible { display: block; }
         .btn-setup-pin:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(230,36,41,0.5); }
         .btn-setup-pin:active:not(:disabled) { transform: scale(0.98); }
+        .btn-setup-pin:disabled {
+            background: #C7CCE0; cursor: not-allowed;
+            border-color: #B5BBCF; box-shadow: none; color: #6B7391;
+        }
 
         .pin-display { display: flex; justify-content: center; gap: 12px; margin: 16px 0 6px 0; }
         .pin-box {
@@ -423,7 +427,7 @@
                         <span class="dot"></span>
                         <span id="mobile-status-text">Enter 11-digit mobile number</span>
                     </div>
-                    <button type="button" class="btn-setup-pin" id="btn-setup-pin">
+                    <button type="button" class="btn-setup-pin" id="btn-setup-pin" disabled>
                         SETUP 4-DIGIT PIN CODE
                     </button>
                 </div>
@@ -453,14 +457,14 @@
                     </div>
                     <div class="status-indicator red" id="pin-status" style="margin-top: 14px;">
                         <span class="dot"></span>
-                        <span id="pin-status-text">Click the button to set up 4-digit PIN</span>
+                        <span id="pin-status-text">Enter 4-digit PIN</span>
                     </div>
                 </div>
 
             </div>
 
             <div class="form-footer">
-                May account ka na? <a href="index.html">Mag-login dito</a>
+                May account ka na? <a href="login.html">Mag-login dito</a>
             </div>
         </div>
     </div>
@@ -482,7 +486,7 @@
 
     <script>
         // ============================================================
-        // ⚙️ BAGONG FIREBASE CONFIG (updated appId)
+        // ⚙️ FIREBASE CONFIG
         // ============================================================
         const firebaseConfig = {
             apiKey: "AIzaSyBbZ3i40HZamjh3HjV3wUUJNruGWk4HEdM",
@@ -491,7 +495,7 @@
             projectId: "test-project-4f927",
             storageBucket: "test-project-4f927.firebasestorage.app",
             messagingSenderId: "288046018976",
-            appId: "1:288046018976:web:c11b8cad36b263fb89b4c5"  // ✅ bagong appId
+            appId: "1:288046018976:web:c11b8cad36b263fb89b4c5"
         };
 
         firebase.initializeApp(firebaseConfig);
@@ -567,6 +571,9 @@
             if (typeof fn === 'function') fn();
         });
 
+        // ============================================================
+        // 🌦️ WEATHER
+        // ============================================================
         async function updateWeather() {
             const sky = document.getElementById('cebu-sky');
             const rain = document.getElementById('rain');
@@ -593,34 +600,48 @@
         updateWeather();
 
         // ============================================================
-        // 🔍 FIND USER BY MOBILE — STRICT VALIDATION (walang false positive)
+        // 🔍 FIND USER BY MOBILE — STRICT + ERROR-AWARE
         // ============================================================
+        // Returns:
+        //   { found: true, uid, data }  → existing user
+        //   { found: false }            → confirmed not registered
+        //   { error: true, message }    → check failed (do NOT proceed)
         async function findUserByMobile(mobile) {
-            // 1. mobile_index/{mobile}
+            let networkError = null;
+
+            // 1. users/{mobile} — direct node (ito ang primary sa registration)
+            try {
+                const mobileUserSnap = await db.ref('users/' + mobile).once('value');
+                if (mobileUserSnap.exists()) {
+                    const val = mobileUserSnap.val();
+                    if (val && typeof val === 'object' && (val.mobile === mobile || val.uid)) {
+                        return { found: true, uid: val.uid || mobile, data: val };
+                    }
+                }
+            } catch (e) {
+                networkError = e;
+                console.warn('users/{mobile} read error:', e.message);
+            }
+
+            // 2. mobile_index/{mobile}
             try {
                 const idxSnap = await db.ref('mobile_index/' + mobile).once('value');
                 if (idxSnap.exists()) {
                     const val = idxSnap.val();
                     if (val && typeof val === 'object' &&
                         typeof val.uid === 'string' && val.uid.length > 0) {
-                        return { uid: val.uid, data: val };
+                        // Get full user data
+                        let userData = val;
+                        try {
+                            const uSnap = await db.ref('users/' + val.uid).once('value');
+                            if (uSnap.exists()) userData = uSnap.val();
+                        } catch (_) {}
+                        return { found: true, uid: val.uid, data: userData };
                     }
                 }
             } catch (e) {
-                console.warn('mobile_index read skipped:', e.message);
-            }
-
-            // 2. users/{mobile}
-            try {
-                const mobileUserSnap = await db.ref('users/' + mobile).once('value');
-                if (mobileUserSnap.exists()) {
-                    const val = mobileUserSnap.val();
-                    if (val && typeof val === 'object' && val.mobile === mobile) {
-                        return { uid: val.uid || mobile, data: val };
-                    }
-                }
-            } catch (e) {
-                console.warn('users/{mobile} read skipped:', e.message);
+                networkError = networkError || e;
+                console.warn('mobile_index read error:', e.message);
             }
 
             // 3. users/ query by mobile field
@@ -633,62 +654,87 @@
                     const data = snapshot.val();
                     const uid = Object.keys(data)[0];
                     if (uid && data[uid] && data[uid].mobile === mobile) {
-                        return { uid, data: data[uid] };
+                        return { found: true, uid, data: data[uid] };
                     }
                 }
             } catch (e) {
-                console.warn('users query skipped (index rule?):', e.message);
+                // ⚠️ Kung may error (hal. kulang ang .indexOn), huwag ituring na "not found"
+                networkError = networkError || e;
+                console.warn('users query error (index rule?):', e.message);
             }
 
-            return null;
+            // Kung may network error at walang nahanap, i-flag para hindi mag-proceed
+            if (networkError) {
+                // Pero kung permission_denied lang sa isang path, okay lang kung may nauna nang success
+                // Dito, conservative: sabihin na check failed kung lahat ay error
+                return { error: true, message: 'Hindi ma-check ang database. Subukan ulit.' };
+            }
+
+            return { found: false };
         }
 
         // ============================================================
-        // 📱 STEP 1: MOBILE INPUT
+        // 📱 STEP 1: MOBILE INPUT — LIVE CHECK + GATE
         // ============================================================
         mobileInput.addEventListener('input', (e) => {
             e.target.value = e.target.value.replace(/\D/g, '').slice(0, 11);
             const val = e.target.value;
             mobileExists = false;
+            currentMobile = '';
             if (checkTimer) clearTimeout(checkTimer);
 
+            // Always disable setup button habang nag-e-edit
+            btnSetupPin.classList.remove('visible');
+            btnSetupPin.disabled = true;
+
             if (val.length === 11) {
+                // "Checking..." state
                 mobileStatus.classList.remove('green');
                 mobileStatus.classList.add('red');
-                mobileStatusText.textContent = 'Checking...';
+                mobileStatusText.textContent = 'Checking database...';
 
                 checkTimer = setTimeout(async () => {
-                    try {
-                        const found = await findUserByMobile(val);
-                        if (found) {
-                            mobileExists = true;
-                            mobileStatus.classList.remove('green');
-                            mobileStatus.classList.add('red');
-                            mobileStatusText.textContent = 'This user is already registered.';
-                            btnSetupPin.classList.remove('visible');
-                            btnSetupPin.disabled = true;
+                    const result = await findUserByMobile(val);
 
-                            showCharPopup(
-                                'ironman',
-                                'Already Registered!',
-                                'This user is already registered. Mag-login na lang gamit ang mobile number at PIN.',
-                                () => { window.location.href = 'index.html'; }
-                            );
-                        } else {
-                            currentMobile = val;
-                            mobileStatus.classList.remove('red');
-                            mobileStatus.classList.add('green');
-                            mobileStatusText.textContent = 'Available — Mobile number ready';
-                            btnSetupPin.classList.add('visible');
-                            btnSetupPin.disabled = false;
-                        }
-                    } catch (err) {
-                        console.error('Mobile check error:', err);
+                    if (result.error) {
+                        // ❌ Check failed — huwag mag-proceed
+                        mobileExists = true; // treat as blocked
+                        currentMobile = '';
                         mobileStatus.classList.remove('green');
                         mobileStatus.classList.add('red');
-                        mobileStatusText.textContent = 'Check failed. Try again.';
+                        mobileStatusText.textContent = 'Check failed — try again';
+                        btnSetupPin.classList.remove('visible');
+                        btnSetupPin.disabled = true;
+                        return;
                     }
-                }, 300);
+
+                    if (result.found) {
+                        // ❌ Already registered
+                        mobileExists = true;
+                        currentMobile = '';
+                        mobileStatus.classList.remove('green');
+                        mobileStatus.classList.add('red');
+                        mobileStatusText.textContent = 'This user is already registered.';
+                        btnSetupPin.classList.remove('visible');
+                        btnSetupPin.disabled = true;
+
+                        showCharPopup(
+                            'ironman',
+                            'Already Registered!',
+                            'This user is already registered. Mag-login na lang gamit ang mobile number at PIN.',
+                            () => { window.location.href = 'login.html'; }
+                        );
+                    } else {
+                        // ✅ Available
+                        mobileExists = false;
+                        currentMobile = val;
+                        mobileStatus.classList.remove('red');
+                        mobileStatus.classList.add('green');
+                        mobileStatusText.textContent = 'Available — Mobile number ready';
+                        btnSetupPin.classList.add('visible');
+                        btnSetupPin.disabled = false;
+                    }
+                }, 400);
             } else {
                 mobileStatus.classList.remove('green');
                 mobileStatus.classList.add('red');
@@ -697,8 +743,6 @@
                 } else {
                     mobileStatusText.textContent = `${val.length}/11 digits — kailangan pa ng ${11 - val.length}`;
                 }
-                btnSetupPin.classList.remove('visible');
-                btnSetupPin.disabled = true;
             }
         });
 
@@ -709,10 +753,47 @@
         });
 
         // ============================================================
-        // 🔢 SETUP PIN
+        // 🔢 SETUP PIN BUTTON — may double-check bago mag-proceed
         // ============================================================
-        btnSetupPin.addEventListener('click', () => {
+        btnSetupPin.addEventListener('click', async () => {
             if (currentMobile.length !== 11 || mobileExists) return;
+
+            // Double-check bago tuloy sa PIN step
+            btnSetupPin.disabled = true;
+            btnSetupPin.textContent = 'Checking... ⏳';
+
+            const result = await findUserByMobile(currentMobile);
+
+            if (result.error || result.found) {
+                btnSetupPin.disabled = false;
+                btnSetupPin.textContent = 'SETUP 4-DIGIT PIN CODE';
+
+                if (result.found) {
+                    mobileExists = true;
+                    mobileStatus.classList.remove('green');
+                    mobileStatus.classList.add('red');
+                    mobileStatusText.textContent = 'This user is already registered.';
+                    btnSetupPin.classList.remove('visible');
+                    btnSetupPin.disabled = true;
+
+                    showCharPopup(
+                        'ironman',
+                        'Already Registered!',
+                        'This user is already registered. Mag-login na lang gamit ang mobile number at PIN.',
+                        () => { window.location.href = 'login.html'; }
+                    );
+                } else {
+                    mobileStatus.classList.remove('green');
+                    mobileStatus.classList.add('red');
+                    mobileStatusText.textContent = 'Check failed — try again';
+                }
+                return;
+            }
+
+            // ✅ Confirmed available — proceed to PIN step
+            btnSetupPin.disabled = false;
+            btnSetupPin.textContent = 'SETUP 4-DIGIT PIN CODE';
+
             pinStage = 'enter';
             firstPin = '';
             currentPin = '';
@@ -721,7 +802,7 @@
             pinStageLabel.textContent = 'Enter 4-digit PIN';
             pinStatus.classList.remove('green');
             pinStatus.classList.add('red');
-            pinStatusText.textContent = 'Click the button to set up 4-digit PIN';
+            pinStatusText.textContent = 'Enter 4-digit PIN';
 
             stepMobile.classList.remove('active');
             stepPin.classList.add('active');
@@ -782,7 +863,7 @@
         }
 
         // ============================================================
-        // ✅ HANDLE PIN
+        // ✅ HANDLE PIN COMPLETE
         // ============================================================
         async function handlePinComplete() {
             if (pinStage === 'enter') {
@@ -843,18 +924,21 @@
             });
 
             try {
+                // Final check bago mag-save
                 const existing = await findUserByMobile(mobile);
-                if (existing) {
+                if (existing.error || existing.found) {
                     pinStageLabel.textContent = 'Account already exists';
                     pinErrorMsg.textContent = '⚠️ This user is already registered.';
                     pinErrorMsg.style.display = 'block';
 
-                    showCharPopup(
-                        'ironman',
-                        'Already Registered!',
-                        'This user is already registered. Mag-login na lang gamit ang mobile number at PIN.',
-                        () => { window.location.href = 'index.html'; }
-                    );
+                    if (existing.found) {
+                        showCharPopup(
+                            'ironman',
+                            'Already Registered!',
+                            'This user is already registered. Mag-login na lang gamit ang mobile number at PIN.',
+                            () => { window.location.href = 'login.html'; }
+                        );
+                    }
                     return;
                 }
 
@@ -865,7 +949,6 @@
 
                 const myReferralCode = await generateUniqueReferralCode();
 
-                // 💾 SAVE SA users/{mobile} — ito ang login user + PIN
                 const userData = {
                     uid: user.uid,
                     mobile: mobile,
@@ -903,7 +986,7 @@
                     'captain',
                     'Account Created! 🎉',
                     'Successfully registered sa IponHub! Ang iyong referral code: ' + myReferralCode + '. Proceed to login.',
-                    () => { window.location.href = 'index.html'; }
+                    () => { window.location.href = 'login.html'; }
                 );
 
             } catch (error) {
@@ -915,7 +998,7 @@
                         'ironman',
                         'Already Registered!',
                         'This user is already registered. Mag-login na lang gamit ang mobile number at PIN.',
-                        () => { window.location.href = 'index.html'; }
+                        () => { window.location.href = 'login.html'; }
                     );
                 } else if (error.code === 'auth/weak-password') {
                     msg = 'PIN setup error. Try again.';
